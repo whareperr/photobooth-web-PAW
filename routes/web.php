@@ -9,3 +9,7 @@ Route::get('/', function () {
 Route::get('/editor', function () {
     return view('editor.index');
 });
+
+Route::get('/final-photo', function () {
+    return view('final-photo.index');
+});

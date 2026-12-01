@@ -25,7 +25,12 @@
                 </div>
 
                 <div class="photo-preview">
-                    <!-- Foto hasil pengambilan akan ditampilkan di sini -->
+                    <img
+                        id="captured-photo"
+                        class="captured-photo"
+                        src="https://i.pinimg.com/736x/8f/65/91/8f6591c3ef673d66db6037418f0f273b.jpg"
+                        alt="Captured Photo"
+                    >
                 </div>
 
             </div>
@@ -59,7 +64,10 @@
 
             </div>
 
-            <button type="button" class="finish-button">
+            <button
+                type="button"
+                class="finish-button"
+                onclick="window.location.href='/final-photo'">
                 Finish
             </button>
 
