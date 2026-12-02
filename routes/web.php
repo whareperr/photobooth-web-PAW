@@ -2,14 +2,14 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\FrameController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/frames', function () {
-    return view('frames');
-});
+Route::get('/frames', [FrameController::class, 'index'])
+    ->name('frames.index');
 
 Route::get('/dashboard', function () {
     return view('dashboard');

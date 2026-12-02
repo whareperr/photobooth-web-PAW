@@ -11,44 +11,64 @@
     Posts one field: frame = chocolate | cream | powder-blue
 --}}
 @php
-    $frames = [
-        [
-            'id'       => 'chocolate',
-            'name'     => 'Chocolate',
-            'img'      => 'images/frames/chocolate.png',
-            'bg'       => '#563319', 'win' => '#CFE2E8', 'script' => '#EBD3B3', 'xo' => '#9BBBC5',
-            'tilt'     => '-3.5deg', 'drop' => '40px', 'tape' => 'stripe', 'tape_rot' => '-4deg', 'stamp_rot' => '-12deg',
-            'blurb'    => 'cosy, bold and a little dramatic. love that.',
+    $designs = [
+        'chocolate' => [
+            'bg' => '#563319', 'win' => '#CFE2E8',
+            'script' => '#EBD3B3', 'xo' => '#9BBBC5',
+            'tilt' => '-3.5deg', 'drop' => '40px',
+            'tape' => 'stripe', 'tape_rot' => '-4deg',
+            'stamp_rot' => '-12deg',
+            'blurb' => 'cosy, bold and a little dramatic. love that.',
         ],
-        [
-            'id'       => 'cream',
-            'name'     => 'Cream',
-            'img'      => 'images/frames/cream.png',
-            'bg'       => '#FFEFD7', 'win' => '#CFE2E8', 'script' => '#563319', 'xo' => '#456C79',
-            'tilt'     => '2.2deg', 'drop' => '0px', 'tape' => 'dots', 'tape_rot' => '3deg', 'stamp_rot' => '9deg',
-            'blurb'    => 'soft, sunny and slightly dreamy. golden hour.',
+        'cream' => [
+            'bg' => '#FFEFD7', 'win' => '#CFE2E8',
+            'script' => '#563319', 'xo' => '#456C79',
+            'tilt' => '2.2deg', 'drop' => '0px',
+            'tape' => 'dots', 'tape_rot' => '3deg',
+            'stamp_rot' => '9deg',
+            'blurb' => 'soft, sunny and slightly dreamy. golden hour.',
         ],
-        [
-            'id'       => 'powder-blue',
-            'name'     => 'Powder blue',
-            'img'      => 'images/frames/powder-blue.png',
-            'bg'       => '#9BBBC5', 'win' => '#CFE2E8', 'script' => '#FFF7EB', 'xo' => '#563319',
-            'tilt'     => '-1.6deg', 'drop' => '64px', 'tape' => 'plain', 'tape_rot' => '-2deg', 'stamp_rot' => '-5deg',
-            'blurb'    => 'cool, calm and clean. main character energy.',
+        'powder-blue' => [
+            'bg' => '#9BBBC5', 'win' => '#CFE2E8',
+            'script' => '#FFF7EB', 'xo' => '#563319',
+            'tilt' => '-1.6deg', 'drop' => '64px',
+            'tape' => 'plain', 'tape_rot' => '-2deg',
+            'stamp_rot' => '-5deg',
+            'blurb' => 'cool, calm and clean. main character energy.',
         ],
     ];
 
-    // Preselect: old input after a validation error, a $selectedFrame from the controller, or the first frame.
-    $selected = old('frame', $selectedFrame ?? $frames[0]['id']);
-    if (! in_array($selected, array_column($frames, 'id'), true)) {
-        $selected = $frames[0]['id'];
+    $frames = $dbFrames->map(function ($frame) use ($designs) {
+        $id = strtolower(str_replace(' ', '-', $frame->name));
+
+        return array_merge($designs[$id] ?? [], [
+            'id' => $id,
+            'db_id' => $frame->id,
+            'name' => $frame->name,
+            'img' => $frame->image_path,
+        ]);
+    })->all();
+
+    $selected = (string) old(
+        'frame',
+        $selectedFrame ?? ($frames[0]['db_id'] ?? '')
+    );
+
+    $validIds = array_map(
+        fn ($f) => (string) $f['db_id'],
+        $frames
+    );
+
+    if (!in_array($selected, $validIds, true)) {
+        $selected = (string) ($frames[0]['db_id'] ?? '');
     }
 
-    $nextUrl = url('/booth');   // where the form posts: change to your route
+    $nextUrl = url('/booth');
     $backUrl = url('/');
-    $today   = now()->format('d/m/Y');
+    $today = now()->format('d/m/Y');
 
-    $vars = fn ($f) => "--bg:{$f['bg']};--win:{$f['win']};--script:{$f['script']};--xo:{$f['xo']}";
+    $vars = fn ($f) =>
+        "--bg:{$f['bg']};--win:{$f['win']};--script:{$f['script']};--xo:{$f['xo']}";
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -158,11 +178,11 @@
             top: -56px;
             right: -48px;
             width: clamp(190px, 24vw, 330px);
-            color: var(--rose);
-            opacity: .2;
+            height: auto;
+            opacity: .4;
             transform: rotate(14deg);
-            filter: url(#inky);
             pointer-events: none;
+            object-fit: contain;
         }
 
         /* ---------- header ---------- */
@@ -179,12 +199,12 @@
             color: inherit;
             text-decoration: none;
         }
-        .brand svg {
+        .brand-stamp {
             width: 40px; height: 48px;
             display: block;
             transition: transform .35s cubic-bezier(.2, .9, .25, 1.4);
         }
-        .brand:hover svg { transform: rotate(-7deg) scale(1.06); }
+        .brand:hover .brand-stamp { transform: rotate(-7deg) scale(1.06); }
         .brand-word { font-family: var(--hand); font-size: 34px; line-height: 1; white-space: nowrap; }
         .top-note {
             display: none;
@@ -264,41 +284,6 @@
             filter: drop-shadow(0 9px 10px rgba(86, 51, 25, .2)) drop-shadow(0 2px 2px rgba(86, 51, 25, .22));
             transition: filter .4s;
         }
-
-        /* the strip itself: your image on top, a CSS stand-in underneath */
-        .strip-art {
-            --sw: var(--w);
-            position: relative;
-            display: block;
-            width: 100%;
-            aspect-ratio: 1 / var(--strip-ratio);
-            overflow: hidden;
-            border-radius: 3px;
-            background: var(--bg);
-            font-size: calc(var(--sw) / 100); /* 1em = 1% of the strip width, so the stand-in scales with it */
-        }
-        .strip-art img {
-            position: absolute;
-            inset: 0;
-            display: block;
-            width: 100%; height: 100%;
-            object-fit: cover;
-            user-select: none;
-            -webkit-user-drag: none;
-        }
-        .strip-art.has-img .sa { display: none; }
-        .sa {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 3.4em;
-            padding: 11em 10em 4em;
-        }
-        .sa-top { font-family: var(--hand); font-size: 11.5em; line-height: 1; text-align: center; color: var(--script); }
-        .sa-win { flex: 1; background: var(--win); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .4); }
-        .sa-date { font-family: var(--hand); font-size: 7em; line-height: 1; text-align: center; color: var(--script); opacity: .8; }
-        .sa-xo { position: absolute; left: 5%; top: 57%; font-family: var(--hand); font-size: 30em; line-height: 1; color: var(--xo); transform: rotate(-9deg); }
 
         /* washi tape */
         .tape {
@@ -390,89 +375,25 @@
         .loose { display: none; }
 
         /* ---------- postcard preview ---------- */
-        .postcard-wrap { margin-top: var(--s2); }
+        .postcard-wrap {
+            margin-top: var(--s2);
+        }
+
         .postcard {
             position: relative;
             width: 100%;
             max-width: 560px;
-            aspect-ratio: 3 / 2;
-            container-type: inline-size;
             overflow: hidden;
             border-radius: 4px;
-            background-color: #FFF4E2;
-            background-image:
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .33 0 0 0 0 .15 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-                linear-gradient(160deg, #FFF8EC, #FBEBD0);
-            box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 22px 30px -16px rgba(86, 51, 25, .5), 0 3px 6px rgba(86, 51, 25, .16);
-            transform: rotate(1.2deg);
-        }
-        .air {
-            position: absolute;
-            inset: 0;
-            z-index: 3;
-            padding: 2cqw;
-            background: repeating-linear-gradient(-45deg, var(--rose) 0 11px, var(--surface) 11px 22px, var(--blue-ink) 22px 33px, var(--surface) 33px 44px);
-            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-            -webkit-mask-composite: xor;
-            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-            opacity: .92;
-            pointer-events: none;
+            background: transparent;
+            box-shadow: 0 22px 30px -16px rgba(86, 51, 25, .5);
         }
 
-        .mini {
-            position: absolute;
-            z-index: 1;
-            left: 21%;
-            top: 50%;
-            height: 74.67cqw; /* 112% of the card height (3:2) */
-            width: calc(74.67cqw / var(--strip-ratio));
-            transform: translate(-50%, -50%) rotate(-8deg);
-            filter: drop-shadow(0 6px 7px rgba(86, 51, 25, .3));
-            animation: drift .5s cubic-bezier(.2, .9, .25, 1.2) both;
-        }
-        .mini .strip-art { --sw: calc(74.67cqw / var(--strip-ratio)); width: 100%; height: 100%; aspect-ratio: auto; }
-        @keyframes drift { from { opacity: 0; transform: translate(-50%, -44%) rotate(-15deg); } }
-
-        .pc-right { position: absolute; z-index: 2; inset: 0 0 0 42%; }
-        .pc-right::before {
-            content: "";
-            position: absolute;
-            left: 0; top: 36%; bottom: 9%;
-            border-left: 1px solid var(--line);
-        }
-        .pc-title { position: absolute; top: 7cqw; left: 6cqw; margin: 0; font-weight: 400; font-size: 4.6cqw; letter-spacing: .06em; line-height: 1; }
-        .pc-stamp { position: absolute; top: 6.5cqw; right: 6cqw; width: 11.5cqw; height: auto; display: block; filter: drop-shadow(0 1px 1px rgba(86, 51, 25, .25)); }
-        .pc-note {
-            position: absolute;
-            left: 6cqw; right: 6cqw; bottom: 9cqw;
-            height: 25.6cqw;
-            background: repeating-linear-gradient(to bottom, transparent 0 calc(6.4cqw - 1px), var(--line) calc(6.4cqw - 1px) 6.4cqw);
-            font-family: var(--hand);
-            font-size: 4.5cqw;
-            line-height: 6.4cqw;
-            color: var(--blue-ink);
-        }
-        .pc-note .to { display: block; color: var(--ink); }
-        .pc-date { position: absolute; right: 6cqw; bottom: 3.2cqw; font-family: var(--hand); font-size: 3.6cqw; line-height: 1; opacity: .65; }
-
-        .slam {
-            position: absolute;
-            z-index: 4;
-            top: 8cqw;
-            right: 12.5cqw;
-            width: 22cqw;
-            color: var(--rose);
-            mix-blend-mode: multiply;
-            transform: rotate(var(--r));
-            animation: slam .55s cubic-bezier(.2, .8, .3, 1) both;
-        }
-        .pm { display: block; width: 100%; height: auto; filter: url(#inky); }
-        .pm-name { font-family: var(--hand); fill: currentColor; }
-        @keyframes slam {
-            0%   { opacity: 0; transform: scale(1.8) rotate(calc(var(--r) - 16deg)); }
-            55%  { opacity: 1; transform: scale(.93) rotate(var(--r)); }
-            78%  { transform: scale(1.03) rotate(var(--r)); }
-            100% { opacity: .92; transform: scale(1) rotate(var(--r)); }
+        .postcard-preview {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: auto;
         }
 
         /* postcard variants: only the picked one is shown, and re-appears (re-animates) on change */
@@ -590,6 +511,28 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
         }
+
+        /* Photostrip image sizing */
+        .strip-art {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: clamp(540px, 50vh, 720px);
+            overflow: visible;
+            background: transparent;
+        }
+
+        .strip-art img {
+            display: block;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            position: static;
+        }
+
     </style>
 </head>
 <body>
@@ -652,16 +595,20 @@
 
 <div class="shell">
 
-    <svg class="deco-pm" viewBox="0 0 120 120" aria-hidden="true">
-        <use href="#pm-ring"/>
-        <text x="60" y="66" text-anchor="middle" class="pm-name" font-size="15">Postal Club</text>
-    </svg>
+    <img
+        class="deco-pm"
+        src="{{ asset('images/postal/postmark.png') }}"
+        alt=""
+        aria-hidden="true"
+    >
 
     <div class="page">
 
         <header class="top">
             <a class="brand" href="{{ $backUrl }}" aria-label="Postal Club home">
-                <svg viewBox="0 0 100 120" aria-hidden="true"><use href="#stamp"/></svg>
+                <img class="brand-stamp"
+                src="{{ asset('images/postal/stamp.png') }}"
+                alt="Postal Club">
                 <span class="brand-word">Postal Club</span>
             </a>
             <span class="top-note" aria-hidden="true">photobooth</span>
@@ -685,23 +632,23 @@
                 <div class="strips">
                     @foreach ($frames as $f)
                         <input class="sr" type="radio" name="frame"
-                               id="frame-{{ $f['id'] }}" value="{{ $f['id'] }}"
-                               data-name="{{ $f['name'] }}"
-                               @checked($selected === $f['id'])>
+                            id="frame-{{ $f['id'] }}" value="{{ $f['db_id'] }}"
+                            data-name="{{ $f['name'] }}"
+                            @checked($selected === (string) $f['db_id'])>
+
                         <label class="pick" for="frame-{{ $f['id'] }}"
-                               style="--i:{{ $loop->index }};--tilt:{{ $f['tilt'] }};--drop:{{ $f['drop'] }};--tape-rot:{{ $f['tape_rot'] }};{{ $vars($f) }}">
+                            style="--i:{{ $loop->index }};--tilt:{{ $f['tilt'] }};--drop:{{ $f['drop'] }};--tape-rot:{{ $f['tape_rot'] }};{{ $vars($f) }}">
                             <span class="board">
                                 <span class="ring" aria-hidden="true"></span>
                                 <span class="strip">
                                     <span class="tape tape-{{ $f['tape'] }}" aria-hidden="true"></span>
                                     <span class="strip-art">
-                                        <span class="sa" aria-hidden="true">
-                                            <span class="sa-top">Postal Club</span>
-                                            <span class="sa-win"></span><span class="sa-win"></span><span class="sa-win"></span>
-                                            <span class="sa-date">{{ $today }}</span>
-                                            <span class="sa-xo">xoxo,</span>
-                                        </span>
-                                        <img src="{{ asset($f['img']) }}" alt="" draggable="false" decoding="async">
+                                        <img
+                                            src="{{ asset($f['img']) }}"
+                                            alt=""
+                                            draggable="false"
+                                            decoding="async"
+                                        >
                                     </span>
                                 </span>
                             </span>
@@ -719,51 +666,27 @@
                 </div>
             </fieldset>
 
-            {{-- live postcard: updates as you pick --}}
-            <div class="postcard-wrap" aria-hidden="true">
+            {{-- live postcard preview --}}
+            <div class="postcard-wrap">
                 <div class="postcard">
-                    <span class="air"></span>
-
                     @foreach ($frames as $f)
-                        <span class="mini" data-for="{{ $f['id'] }}">
-                            <span class="strip-art" style="{{ $vars($f) }}">
-                                <span class="sa">
-                                    <span class="sa-top">Postal Club</span>
-                                    <span class="sa-win"></span><span class="sa-win"></span><span class="sa-win"></span>
-                                    <span class="sa-date">{{ $today }}</span>
-                                    <span class="sa-xo">xoxo,</span>
-                                </span>
-                                <img src="{{ asset($f['img']) }}" alt="" draggable="false" decoding="async">
-                            </span>
-                        </span>
+                        <img
+                            class="postcard-preview"
+                            data-for="{{ $f['id'] }}"
+                            src="{{ asset('images/postal/postcard-preview-' . $f['id'] . '.png') }}"
+                            alt="{{ $f['name'] }} postcard preview"
+                            draggable="false"
+                        >
                     @endforeach
-
-                    <div class="pc-right">
-                        <p class="pc-title">Postcard</p>
-                        <svg class="pc-stamp" viewBox="0 0 100 120"><use href="#stamp"/></svg>
-
-                        @foreach ($frames as $f)
-                            <span class="slam" data-for="{{ $f['id'] }}" style="--r:{{ $f['stamp_rot'] }}">
-                                <svg class="pm" viewBox="0 0 120 120">
-                                    <use href="#pm-ring"/>
-                                    <text x="60" y="{{ strlen($f['name']) > 9 ? 65 : 66 }}" text-anchor="middle" class="pm-name" font-size="{{ strlen($f['name']) > 9 ? 12 : 15 }}">{{ $f['name'] }}</text>
-                                </svg>
-                            </span>
-                        @endforeach
-
-                        <div class="pc-note">
-                            <span class="to">dear you,</span>
-                            @foreach ($frames as $f)
-                                <span class="note" data-for="{{ $f['id'] }}">{{ $f['blurb'] }}</span>
-                            @endforeach
-                        </div>
-                        <span class="pc-date">{{ $today }}</span>
-                    </div>
                 </div>
 
                 <p class="status">
                     @foreach ($frames as $f)
-                        <span data-for="{{ $f['id'] }}"><span class="chip"><i></i>{{ $f['name'] }} frame picked</span></span>
+                        <span data-for="{{ $f['id'] }}">
+                            <span class="chip">
+                                <i></i>{{ $f['name'] }} frame picked
+                            </span>
+                        </span>
                     @endforeach
                 </p>
             </div>
@@ -784,17 +707,6 @@
         var form = document.getElementById('frame-form');
         var live = document.getElementById('frame-live');
         var submit = form.querySelector('button[type="submit"]');
-
-        // swap the CSS stand-in for the real image once it loads (or drop the image if it 404s)
-        document.querySelectorAll('.strip-art img').forEach(function (img) {
-            var art = img.closest('.strip-art');
-            function ok() { if (img.naturalWidth) { art.classList.add('has-img'); } }
-            if (img.complete) { if (img.naturalWidth) { ok(); } else { img.remove(); } }
-            else {
-                img.addEventListener('load', ok);
-                img.addEventListener('error', function () { img.remove(); });
-            }
-        });
 
         form.addEventListener('change', function (e) {
             if (e.target.name !== 'frame') { return; }
