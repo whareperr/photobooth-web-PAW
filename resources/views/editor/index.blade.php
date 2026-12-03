@@ -24,7 +24,7 @@
                     <p>See Your Photo</p>
                 </div>
 
-                <div class="photo-preview">
+                <div class="photo-preview">// ini jangan lupa ubah sama foto dari kamera
                     <img
                         id="captured-photo"
                         class="captured-photo"
@@ -35,7 +35,10 @@
 
             </div>
 
-            <button type="button" class="retake-button">
+            <button
+                type="button"
+                class="retake-button"
+                onclick="window.location.href='/camera'">
                 Retake
             </button>
 

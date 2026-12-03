@@ -1,4 +1,3 @@
-
 document.addEventListener('DOMContentLoaded', function () {
 
     // =================================
@@ -66,6 +65,30 @@ document.addEventListener('DOMContentLoaded', function () {
             postcardLayer.classList.add('is-front');
             photoLayer.classList.remove('is-front');
         });
+    }
+
+       // =================================
+    // FINAL PHOTO PAGE - DOWNLOAD
+    // =================================
+
+    const downloadButton = document.querySelector('.download-button');
+    const finalPhotoImage = document.querySelector('.final-photo-image');
+
+    if (downloadButton && finalPhotoImage) {
+
+        downloadButton.addEventListener('click', function () {
+
+            const link = document.createElement('a');
+
+            link.href = finalPhotoImage.src;
+            link.download = 'my-photobooth.jpg';
+
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+        });
+
     }
 
 });
