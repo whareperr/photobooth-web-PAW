@@ -1,15 +1,3 @@
-{{--
-    resources/views/frames.blade.php
-    Postal Club : frame selection
-
-    Needs (all optional, the page degrades gracefully):
-      public/fonts/Aquifer.woff2          your Aquifer font file (falls back to a local install, then Georgia)
-      public/images/frames/chocolate.png  the three frame images (paths are set in the $frames array below)
-      public/images/frames/cream.png
-      public/images/frames/powder-blue.png
-
-    Posts one field: frame = chocolate | cream | powder-blue
---}}
 @php
     $designs = [
         'chocolate' => [

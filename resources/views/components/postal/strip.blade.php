@@ -1,10 +1,18 @@
-@props(['blue' => false])
-{{-- Strip foto 3 slot. Pakai: <x-postal.strip /> (cokelat) atau <x-postal.strip blue /> --}}
-<div class="pc-strip {{ $blue ? 'pc-strip--blue' : 'pc-strip--brown' }}" aria-hidden="true">
-    <span class="pc-strip__brand">Postal Club</span>
-    <div class="pc-strip__slot"></div>
-    <div class="pc-strip__slot"></div>
-    <div class="pc-strip__slot"></div>
-    <span class="pc-strip__sign">XoxO,</span>
-    <span class="pc-strip__date">10/11/2026</span>
+
+@props([
+    'blue' => false,
+    'frame' => null,
+])
+
+@php
+    $frameName = $frame ?? ($blue ? 'powder-blue' : 'chocolate');
+@endphp
+
+<div class="pc-strip pc-strip--{{ $frameName }}">
+    <img
+        class="pc-strip__image"
+        src="{{ asset('images/frames/' . $frameName . '.png') }}"
+        alt="{{ ucfirst(str_replace('-', ' ', $frameName)) }} photobooth frame"
+        draggable="false"
+    >
 </div>

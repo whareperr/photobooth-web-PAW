@@ -1,5 +1,4 @@
 @props(['name', 'label', 'type' => 'text', 'placeholder' => '', 'hint' => null])
-{{-- Satu kolom isian lengkap dengan label, pesan error, dan petunjuk. --}}
 <div class="pc-field">
     <label for="{{ $name }}">{{ $label }}</label>
     <input
