@@ -33,9 +33,13 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
 
-    Route::get('/booth', function () {
+    Route::match(['GET', 'POST'], '/booth', function (\Illuminate\Http\Request $request) {
+        if ($request->isMethod('POST')) {
+            session(['selected_frame' => $request->input('frame')]);
+        }
+
         return view('booth');
     })->name('booth');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
