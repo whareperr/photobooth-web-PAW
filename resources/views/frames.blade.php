@@ -64,13 +64,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#F0DAB8">
+    <meta name="theme-color" content="#FFEFD7">
     <title>Choose your frame - Postal Club</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Dawning+of+a+New+Day&display=swap" rel="stylesheet">
 
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         @font-face {
             font-family: "Aquifer";
@@ -88,7 +89,7 @@
             --rose: #DB7476;
             --surface: #FFF7EB;
             /* derived */
-            --board: #F0DAB8;
+            --board: #FFEFD7;
             --powder-soft: #CFE2E8;
             --sand: #EFD8B3;
             --sand-deep: #D3B58A;
@@ -120,18 +121,6 @@
             font-size: 18px;
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
-        }
-
-        /* paper grain over the whole board */
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            opacity: .38;
-            mix-blend-mode: multiply;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .34 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
         .sr {
@@ -421,7 +410,7 @@
             position: absolute;
             z-index: -1;
             inset: -20px -20px -16px;
-            background: linear-gradient(to top, var(--board) 55%, rgba(240, 218, 184, 0));
+            background: linear-gradient(to top, var(--board) 55%, rgba(255, 239, 215, 0));
             pointer-events: none;
         }
         .btn {
@@ -521,6 +510,12 @@
             position: static;
         }
 
+        .page .lp-nav {
+            min-height: 96px;
+            padding: 0 0 var(--s5);
+            font-family: 'lp-inter', Inter, sans-serif;
+            color: var(--ink);
+        }
     </style>
 </head>
 <body>
@@ -592,14 +587,34 @@
 
     <div class="page">
 
-        <header class="top">
-            <a class="brand" href="{{ $backUrl }}" aria-label="Postal Club home">
-                <img class="brand-stamp"
-                src="{{ asset('images/postal/stamp.png') }}"
-                alt="Postal Club">
-                <span class="brand-word">Postal Club</span>
+        <header class="lp-nav">
+            <a class="lp-logo" href="{{ $backUrl }}" aria-label="Postal Club home">
+                <img
+                    class="lp-logo-stamp"
+                    src="{{ asset('images/postal/stamp.png') }}"
+                    alt="Postal Club"
+                >
+                <span class="lp-logo-word">Postal Club</span>
             </a>
-            <span class="top-note" aria-hidden="true">photobooth</span>
+
+            <nav class="lp-menu" aria-label="Account navigation">
+                @auth
+                    <details class="lp-account">
+                        <summary>
+                            My Account <span class="lp-account-arrow">⌄</span>
+                        </summary>
+
+                        <div class="lp-account-dropdown">
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit">Log out</button>
+                            </form>
+                        </div>
+                    </details>
+                @else
+                    <a href="{{ route('login') }}" class="lp-nav-login">Log in</a>
+                @endauth
+            </nav>
         </header>
 
         <form class="stage" id="frame-form" method="POST" action="{{ $nextUrl }}">
