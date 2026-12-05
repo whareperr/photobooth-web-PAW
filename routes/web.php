@@ -1,4 +1,3 @@
-
 <?php
 
 use App\Http\Controllers\ProfileController;
@@ -7,10 +6,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
-});
-
-Route::get('/booth', function () {
-    return view('booth.index');
 });
 
 Route::get('/editor', function () {
@@ -26,7 +21,6 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
-
     Route::get('/frames', [FrameController::class, 'index'])
         ->name('frames.index');
 
@@ -39,6 +33,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
 
+    Route::get('/booth', function () {
+        return view('booth');
+    })->name('booth');
 });
 
 require __DIR__.'/auth.php';
