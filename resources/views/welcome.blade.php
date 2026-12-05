@@ -60,14 +60,11 @@
 
                 @auth
                     <details class="lp-account">
-                        <summary>My Account <span class="lp-account-arrow">⌄</span></summary>
+                        <summary>
+                            My Account <span class="lp-account-arrow">⌄</span>
+                        </summary>
 
                         <div class="lp-account-dropdown">
-                            <a href="/my-profile">My Profile</a>
-                            <a href="/my-archive">My Archive</a>
-
-                            <div class="lp-account-divider"></div>
-
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
                                 <button type="submit">Log out</button>
