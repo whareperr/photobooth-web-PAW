@@ -64,8 +64,17 @@ document.addEventListener('DOMContentLoaded', function () {
         let savedPhotos = [];
 
         try {
-            savedPhotos = JSON.parse(sessionStorage.getItem('capturedPhotos') || '[]');
+            const photos =
+                sessionStorage.getItem('capturedPhotos') ||
+                sessionStorage.getItem('postalClubPhotos');
+
+            savedPhotos = JSON.parse(photos || '[]');
+
+            if (!Array.isArray(savedPhotos)) {
+                savedPhotos = [];
+            }
         } catch (error) {
+            console.error('Gagal membaca foto:', error);
             savedPhotos = [];
         }
 

@@ -926,14 +926,16 @@ body {
 
 /* Strip foto */
 
+
 .pc-app .pc-strips {
     position: absolute;
-    top: 29cqw;
-    left: 24%;
+    top: 50cqw;
+    left: 20%;
     display: flex;
     align-items: flex-start;
     gap: 9cqw;
 }
+
 
 .pc-app .pc-strip {
     position: relative;

@@ -884,6 +884,7 @@
                 </a>
 
                 <nav class="lp-menu" aria-label="Account navigation">
+                    <a href="{{ route('booth') }}">The Booth</a>
                     @auth
                         <details class="lp-account">
                             <summary>

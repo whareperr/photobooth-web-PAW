@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +9,9 @@
     {{-- Fonts used by booth.css (remove if already loaded in globals/styleguide) --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Dawning+of+a+New+Day&family=Inter:wght@400;500&family=Tangerine&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Dawning+of+a+New+Day&family=Inter:wght@400;500&family=Tangerine&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/globals.css') }}">
     <link rel="stylesheet" href="{{ asset('css/styleguide.css') }}">
@@ -21,15 +24,33 @@
     <div class="postal-club-kamera">
 
         <!-- HEADER -->
-        <header class="navigation">
-            <div class="from-the-postal-club">
-                <div class="text-wrapper">A LITTLE MOMENT, FOREVER.</div>
-                <p class="div">Your friendly, online photo booth.</p>
-            </div>
+        <header class="lp-nav">
+            <a class="lp-logo" href="{{ url('/') }}" aria-label="Postal Club home">
+                <img class="lp-logo-stamp" src="{{ asset('images/postal/stamp.png') }}" alt="Postal Club">
+                <span class="lp-logo-word">Postal Club</span>
+            </a>
 
-            <img class="postal-club-stamp" src="{{ asset('images/camera/postal-club-stamp-logo.png') }}" alt="Postal Club">
+            <nav class="lp-menu" aria-label="Primary navigation">
+                <a href="{{ route('booth') }}">The Booth</a>
+
+                @auth
+                    <details class="lp-account">
+                        <summary>
+                            My Account <span class="lp-account-arrow">⌄</span>
+                        </summary>
+
+                        <div class="lp-account-dropdown">
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit">Log out</button>
+                            </form>
+                        </div>
+                    </details>
+                @else
+                    <a href="{{ route('login') }}" class="lp-nav-login">Log in</a>
+                @endauth
+            </nav>
         </header>
-
         <!-- MAIN CAMERA PAGE -->
         <main class="kamera">
 
@@ -73,7 +94,8 @@
                     <!-- CAMERA BUTTONS -->
                     <div class="actions">
                         <button type="button" id="takePhotoBtn" disabled>Take Photo</button>
-                        <button type="button" id="continueBtn" data-edit-url="{{ url('/edit') }}" disabled>Continue to Edit Photo</button>
+                        <button type="button" id="continueBtn" data-edit-url="{{ url('/editor') }}" disabled>Continue to
+                            Edit Photo</button>
                         <button type="button" id="deleteAllBtn">Delete All</button>
                     </div>
 
@@ -258,7 +280,23 @@
 
                 retakeButton.addEventListener('click', function () {
                     retakeIndex = index;
+
+
+                    camera.hidden = false;
+                    cameraPlaceholder.hidden = true;
+
+
+                    if (!cameraStream) {
+                        openCameraBtn.click();
+                    }
+
                     updateTakeButton();
+
+
+                    camera.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
                 });
 
                 currentSlot.appendChild(retakeButton);
@@ -302,6 +340,7 @@
             const photoData = photoCanvas.toDataURL('image/jpeg', 0.9);
 
             capturedPhotos[currentIndex] = photoData;
+            sessionStorage.setItem('capturedPhotos', JSON.stringify(capturedPhotos));
 
             renderPhotoSlot(currentIndex);
             updatePhotoCounter();
@@ -352,6 +391,7 @@
                     context.filter = 'none';
 
                     capturedPhotos[emptyIndex] = canvas.toDataURL('image/jpeg', 0.9);
+                    sessionStorage.setItem('capturedPhotos', JSON.stringify(capturedPhotos));
 
                     renderPhotoSlot(emptyIndex);
                     updatePhotoCounter();
@@ -374,7 +414,7 @@
 
             try {
                 sessionStorage.setItem(
-                    'postalClubPhotos',
+                    'capturedPhotos',
                     JSON.stringify(capturedPhotos)
                 );
             } catch (error) {
@@ -398,6 +438,8 @@
             }
 
             capturedPhotos = [null, null, null];
+            sessionStorage.removeItem('capturedPhotos');
+            sessionStorage.removeItem('postalClubPhotos');
 
             photoSlots.forEach((slot, index) => {
                 renderPhotoSlot(index);
@@ -426,4 +468,5 @@
     </script>
 
 </body>
+
 </html>

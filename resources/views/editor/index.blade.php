@@ -71,7 +71,7 @@
 
             </div>
 
-            <button type="button" class="retake-button" onclick="window.location.href='/camera'">
+            <button type="button" class="retake-button" onclick="window.location.href='{{ url('/booth') }}'">
                 Retake
             </button>
 
