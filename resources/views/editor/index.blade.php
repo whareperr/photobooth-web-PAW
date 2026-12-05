@@ -1,46 +1,46 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <title>Photobooth - Photo Preview</title>
 </head>
+
 <body>
 
-    <header class="lp-nav">
-        <a class="lp-logo" href="{{ url('/') }}" aria-label="Postal Club home">
-            <img class="lp-logo-stamp" src="{{ asset('images/postal/stamp.png') }}" alt="Postal Club">
-            <span class="lp-logo-word">Postal Club</span>
-        </a>
+    <div class="lp">
+        <header class="lp-nav">
+            <a class="lp-logo" href="{{ url('/') }}" aria-label="Postal Club home">
+                <img class="lp-logo-stamp" src="{{ asset('images/postal/stamp.png') }}" alt="Postal Club">
+                <span class="lp-logo-word">Postal Club</span>
+            </a>
 
-        <nav class="lp-menu" aria-label="Primary navigation">
-            <a href="{{ url('/') }}">The Booth</a>
+            <nav class="lp-menu" aria-label="Primary navigation">
+                <a href="{{ url('/') }}">The Booth</a>
 
-            @auth
-                <details class="lp-account">
-                    <summary>My Account <span class="lp-account-arrow">⌄</span></summary>
+                @auth
+                    <details class="lp-account">
+                        <summary>
+                            My Account <span class="lp-account-arrow">⌄</span>
+                        </summary>
 
-                    <div class="lp-account-dropdown">
-                        <a href="/my-profile">My Profile</a>
-                        <a href="/my-archive">My Archive</a>
-
-                        <div class="lp-account-divider"></div>
-
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit">Log out</button>
-                        </form>
-                    </div>
-                </details>
-            @else
-                <a href="{{ route('login') }}" class="lp-nav-login">Log in</a>
-            @endauth
-        </nav>
-    </header>
+                        <div class="lp-account-dropdown">
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit">Log out</button>
+                            </form>
+                        </div>
+                    </details>
+                @else
+                    <a href="{{ route('login') }}" class="lp-nav-login">Log in</a>
+                @endauth
+            </nav>
+        </header>
+    </div>
 
 
     <main class="editor-container">
@@ -56,21 +56,22 @@
                     <p>See Your Photo</p>
                 </div>
 
-                <div class="photo-preview">// ini jangan lupa ubah sama foto dari kamera
-                    <img
-                        id="captured-photo"
-                        class="captured-photo"
-                        src="https://i.pinimg.com/736x/8f/65/91/8f6591c3ef673d66db6037418f0f273b.jpg"
-                        alt="Captured Photo"
-                    >
+                <div class="photo-preview">
+                    <div class="strip-preview">
+                        <img class="strip-photo"
+                            src="https://i.pinimg.com/736x/8f/65/91/8f6591c3ef673d66db6037418f0f273b.jpg" alt="">
+                        <img class="strip-photo"
+                            src="https://i.pinimg.com/736x/8f/65/91/8f6591c3ef673d66db6037418f0f273b.jpg" alt="">
+                        <img class="strip-photo"
+                            src="https://i.pinimg.com/736x/8f/65/91/8f6591c3ef673d66db6037418f0f273b.jpg" alt="">
+                        <img class="strip-frame" id="strip-frame" src="{{ asset('images/frames/chocolate.png') }}"
+                            alt="Frame">
+                    </div>
                 </div>
 
             </div>
 
-            <button
-                type="button"
-                class="retake-button"
-                onclick="window.location.href='/camera'">
+            <button type="button" class="retake-button" onclick="window.location.href='/camera'">
                 Retake
             </button>
 
@@ -87,11 +88,7 @@
 
             <div class="note-input-container">
 
-                <textarea
-                    id="photo-note"
-                    maxlength="50"
-                    placeholder="Write here..."
-                ></textarea>
+                <textarea id="photo-note" maxlength="50" placeholder="Write here..."></textarea>
 
                 <p class="character-counter">
                     0/50 character
@@ -99,10 +96,7 @@
 
             </div>
 
-            <button
-                type="button"
-                class="finish-button"
-                onclick="window.location.href='/final-photo'">
+            <button type="button" class="finish-button" onclick="window.location.href='/final-photo'">
                 Finish
             </button>
 
@@ -111,4 +105,5 @@
     </main>
 
 </body>
+
 </html>

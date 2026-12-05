@@ -1,26 +1,38 @@
 @php
     $designs = [
         'chocolate' => [
-            'bg' => '#563319', 'win' => '#CFE2E8',
-            'script' => '#EBD3B3', 'xo' => '#9BBBC5',
-            'tilt' => '-3.5deg', 'drop' => '40px',
-            'tape' => 'stripe', 'tape_rot' => '-4deg',
+            'bg' => '#563319',
+            'win' => '#CFE2E8',
+            'script' => '#EBD3B3',
+            'xo' => '#9BBBC5',
+            'tilt' => '-3.5deg',
+            'drop' => '40px',
+            'tape' => 'stripe',
+            'tape_rot' => '-4deg',
             'stamp_rot' => '-12deg',
             'blurb' => 'cosy, bold and a little dramatic. love that.',
         ],
         'cream' => [
-            'bg' => '#FFEFD7', 'win' => '#CFE2E8',
-            'script' => '#563319', 'xo' => '#456C79',
-            'tilt' => '2.2deg', 'drop' => '0px',
-            'tape' => 'dots', 'tape_rot' => '3deg',
+            'bg' => '#FFEFD7',
+            'win' => '#CFE2E8',
+            'script' => '#563319',
+            'xo' => '#456C79',
+            'tilt' => '2.2deg',
+            'drop' => '0px',
+            'tape' => 'dots',
+            'tape_rot' => '3deg',
             'stamp_rot' => '9deg',
             'blurb' => 'soft, sunny and slightly dreamy. golden hour.',
         ],
         'powder-blue' => [
-            'bg' => '#9BBBC5', 'win' => '#CFE2E8',
-            'script' => '#FFF7EB', 'xo' => '#563319',
-            'tilt' => '-1.6deg', 'drop' => '64px',
-            'tape' => 'plain', 'tape_rot' => '-2deg',
+            'bg' => '#9BBBC5',
+            'win' => '#CFE2E8',
+            'script' => '#FFF7EB',
+            'xo' => '#563319',
+            'tilt' => '-1.6deg',
+            'drop' => '64px',
+            'tape' => 'plain',
+            'tape_rot' => '-2deg',
             'stamp_rot' => '-5deg',
             'blurb' => 'cool, calm and clean. main character energy.',
         ],
@@ -43,7 +55,7 @@
     );
 
     $validIds = array_map(
-        fn ($f) => (string) $f['db_id'],
+        fn($f) => (string) $f['db_id'],
         $frames
     );
 
@@ -55,11 +67,12 @@
     $backUrl = url('/');
     $today = now()->format('d/m/Y');
 
-    $vars = fn ($f) =>
+    $vars = fn($f) =>
         "--bg:{$f['bg']};--win:{$f['win']};--script:{$f['script']};--xo:{$f['xo']}";
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -76,7 +89,7 @@
         @font-face {
             font-family: "Aquifer";
             src: local("Aquifer"),
-                 url("{{ asset('fonts/Aquifer.woff2') }}") format("woff2");
+                url("{{ asset('fonts/Aquifer.woff2') }}") format("woff2");
             font-display: swap;
         }
 
@@ -96,7 +109,14 @@
             --line: rgba(86, 51, 25, .3);
 
             /* spacing scale: 4 8 12 16 24 32 48 64 */
-            --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+            --s1: 4px;
+            --s2: 8px;
+            --s3: 12px;
+            --s4: 16px;
+            --s5: 24px;
+            --s6: 32px;
+            --s7: 48px;
+            --s8: 64px;
 
             --r-btn: 20px;
 
@@ -109,9 +129,15 @@
             --m: clamp(20px, 8.33vw, 120px);
         }
 
-        *, *::before, *::after { box-sizing: border-box; }
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
 
-        html { -webkit-text-size-adjust: 100%; }
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
 
         body {
             margin: 0;
@@ -125,7 +151,8 @@
 
         .sr {
             position: absolute;
-            width: 1px; height: 1px;
+            width: 1px;
+            height: 1px;
             overflow: hidden;
             clip: rect(0 0 0 0);
             clip-path: inset(50%);
@@ -169,6 +196,7 @@
             justify-content: space-between;
             gap: var(--s4);
         }
+
         .brand {
             display: inline-flex;
             align-items: center;
@@ -176,13 +204,25 @@
             color: inherit;
             text-decoration: none;
         }
+
         .brand-stamp {
-            width: 40px; height: 48px;
+            width: 40px;
+            height: 48px;
             display: block;
             transition: transform .35s cubic-bezier(.2, .9, .25, 1.4);
         }
-        .brand:hover .brand-stamp { transform: rotate(-7deg) scale(1.06); }
-        .brand-word { font-family: var(--hand); font-size: 34px; line-height: 1; white-space: nowrap; }
+
+        .brand:hover .brand-stamp {
+            transform: rotate(-7deg) scale(1.06);
+        }
+
+        .brand-word {
+            font-family: var(--hand);
+            font-size: 34px;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
         .top-note {
             display: none;
             font-family: var(--hand);
@@ -207,8 +247,18 @@
             line-height: .98;
             letter-spacing: .015em;
         }
-        .intro h1 > span { display: block; }
-        .intro .l2 { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: var(--s5); }
+
+        .intro h1>span {
+            display: block;
+        }
+
+        .intro .l2 {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            column-gap: var(--s5);
+        }
+
         .scrawl {
             display: inline-block;
             font-family: var(--hand);
@@ -220,10 +270,21 @@
             text-decoration: underline wavy var(--rose) 1.5px;
             text-underline-offset: 7px;
         }
-        .lede { margin: var(--s4) 0 0; max-width: 38ch; text-wrap: balance; }
+
+        .lede {
+            margin: var(--s4) 0 0;
+            max-width: 38ch;
+            text-wrap: balance;
+        }
 
         /* ---------- the desk: three strips ---------- */
-        .desk { position: relative; min-width: 0; margin: 0; padding: 0; border: 0; }
+        .desk {
+            position: relative;
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+            border: 0;
+        }
 
         .strips {
             display: flex;
@@ -251,8 +312,12 @@
             animation: deal .85s cubic-bezier(.2, .8, .2, 1) backwards;
             animation-delay: calc(var(--i) * 110ms + 120ms);
         }
+
         @keyframes deal {
-            from { opacity: 0; transform: translateY(-80px) rotate(calc(var(--tilt) - 9deg)); }
+            from {
+                opacity: 0;
+                transform: translateY(-80px) rotate(calc(var(--tilt) - 9deg));
+            }
         }
 
         .strip {
@@ -274,9 +339,18 @@
             clip-path: polygon(0 0, 100% 0, 97% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 3% 75%, 0 50%, 3% 25%);
             transition: transform .5s cubic-bezier(.2, .9, .25, 1.4);
         }
-        .tape-stripe { background: repeating-linear-gradient(90deg, rgba(219, 116, 118, .74) 0 7px, rgba(255, 247, 235, .62) 7px 14px); }
-        .tape-dots   { background: radial-gradient(circle at 50% 50%, rgba(69, 108, 121, .6) 2px, transparent 2.7px) 0 0 / 11px 11px, rgba(155, 187, 197, .78); }
-        .tape-plain  { background: linear-gradient(180deg, rgba(219, 116, 118, .66), rgba(219, 116, 118, .5)); }
+
+        .tape-stripe {
+            background: repeating-linear-gradient(90deg, rgba(219, 116, 118, .74) 0 7px, rgba(255, 247, 235, .62) 7px 14px);
+        }
+
+        .tape-dots {
+            background: radial-gradient(circle at 50% 50%, rgba(69, 108, 121, .6) 2px, transparent 2.7px) 0 0 / 11px 11px, rgba(155, 187, 197, .78);
+        }
+
+        .tape-plain {
+            background: linear-gradient(180deg, rgba(219, 116, 118, .66), rgba(219, 116, 118, .5));
+        }
 
         /* the dashed "perforation" ring that appears around the picked strip */
         .ring {
@@ -290,7 +364,13 @@
             transition: opacity .25s, transform .4s cubic-bezier(.2, .9, .25, 1.4);
         }
 
-        .tag { position: relative; display: flex; justify-content: center; margin: var(--s4) 0 36px; }
+        .tag {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            margin: var(--s4) 0 36px;
+        }
+
         .tag-pill {
             display: inline-flex;
             align-items: center;
@@ -304,7 +384,16 @@
             white-space: nowrap;
             transition: background-color .2s, color .2s, border-color .2s, transform .35s cubic-bezier(.2, 1.4, .4, 1);
         }
-        .tag-dot { width: 11px; height: 11px; flex: none; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+
+        .tag-dot {
+            width: 11px;
+            height: 11px;
+            flex: none;
+            border-radius: 50%;
+            background: var(--bg);
+            box-shadow: inset 0 0 0 1px var(--line);
+        }
+
         .yes {
             position: absolute;
             top: calc(100% + 2px);
@@ -321,35 +410,84 @@
 
         /* hover (only on devices that can hover) */
         @media (hover: hover) {
-            .desk .pick:hover .board { transform: translateY(-12px) rotate(calc(var(--tilt) * .3)); }
-            .desk .pick:hover .strip { filter: drop-shadow(0 20px 16px rgba(86, 51, 25, .22)) drop-shadow(0 3px 3px rgba(86, 51, 25, .22)); }
-            .desk .pick:hover .ring { opacity: .5; transform: scale(.97); }
-            .desk .pick:hover .tag-pill { background: var(--sand); }
-            .desk .pick:hover .tape { transform: rotate(calc(var(--tape-rot) * -1.6)); }
+            .desk .pick:hover .board {
+                transform: translateY(-12px) rotate(calc(var(--tilt) * .3));
+            }
+
+            .desk .pick:hover .strip {
+                filter: drop-shadow(0 20px 16px rgba(86, 51, 25, .22)) drop-shadow(0 3px 3px rgba(86, 51, 25, .22));
+            }
+
+            .desk .pick:hover .ring {
+                opacity: .5;
+                transform: scale(.97);
+            }
+
+            .desk .pick:hover .tag-pill {
+                background: var(--sand);
+            }
+
+            .desk .pick:hover .tape {
+                transform: rotate(calc(var(--tape-rot) * -1.6));
+            }
         }
 
         /* chosen */
-        .desk input:checked + .pick .board { transform: translateY(-20px) rotate(0deg) scale(1.045); }
-        .desk input:checked + .pick .strip { filter: drop-shadow(0 26px 18px rgba(86, 51, 25, .26)) drop-shadow(0 3px 3px rgba(86, 51, 25, .24)); }
-        .desk input:checked + .pick .ring { opacity: 1; transform: scale(1); }
-        .desk input:checked + .pick .tag-pill { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: rotate(-3deg); }
-        .desk input:checked + .pick .tag-dot { box-shadow: inset 0 0 0 1.5px var(--paper); }
-        .desk input:checked + .pick .yes { opacity: 1; transform: translateX(-50%) rotate(-6deg) scale(1); }
-        @media (hover: hover) {
-            .desk input:checked + .pick:hover .board { transform: translateY(-26px) rotate(0deg) scale(1.06); }
-            .desk input:checked + .pick:hover .tag-pill { background: var(--ink); }
+        .desk input:checked+.pick .board {
+            transform: translateY(-20px) rotate(0deg) scale(1.045);
         }
-        /* pressed */
-        .desk .strips input + .pick:active .board { transform: translateY(-8px) rotate(0deg) scale(.985); transition-duration: .12s; }
 
-        .desk input:focus-visible + .pick .board {
+        .desk input:checked+.pick .strip {
+            filter: drop-shadow(0 26px 18px rgba(86, 51, 25, .26)) drop-shadow(0 3px 3px rgba(86, 51, 25, .24));
+        }
+
+        .desk input:checked+.pick .ring {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .desk input:checked+.pick .tag-pill {
+            background: var(--ink);
+            color: var(--paper);
+            border-color: var(--ink);
+            transform: rotate(-3deg);
+        }
+
+        .desk input:checked+.pick .tag-dot {
+            box-shadow: inset 0 0 0 1.5px var(--paper);
+        }
+
+        .desk input:checked+.pick .yes {
+            opacity: 1;
+            transform: translateX(-50%) rotate(-6deg) scale(1);
+        }
+
+        @media (hover: hover) {
+            .desk input:checked+.pick:hover .board {
+                transform: translateY(-26px) rotate(0deg) scale(1.06);
+            }
+
+            .desk input:checked+.pick:hover .tag-pill {
+                background: var(--ink);
+            }
+        }
+
+        /* pressed */
+        .desk .strips input+.pick:active .board {
+            transform: translateY(-8px) rotate(0deg) scale(.985);
+            transition-duration: .12s;
+        }
+
+        .desk input:focus-visible+.pick .board {
             outline: 3px solid var(--blue-ink);
             outline-offset: 16px;
             border-radius: 6px;
         }
 
         /* little extras on the desk */
-        .loose { display: none; }
+        .loose {
+            display: none;
+        }
 
         /* ---------- postcard preview ---------- */
         .postcard-wrap {
@@ -374,15 +512,32 @@
         }
 
         /* postcard variants: only the picked one is shown, and re-appears (re-animates) on change */
-        .stage [data-for] { display: none; }
+        .stage [data-for] {
+            display: none;
+        }
+
         @foreach ($frames as $f)
-        .stage:has(#frame-{{ $f['id'] }}:checked) [data-for="{{ $f['id'] }}"] { display: block; }
-        @endforeach
-        .note { animation: write .4s ease-out both; }
-        @keyframes write { from { opacity: 0; transform: translateY(5px); } }
+            .stage:has(#frame-{{ $f['id'] }}:checked) [data-for="{{ $f['id'] }}"] {
+                display: block;
+            }
+
+        @endforeach .note {
+            animation: write .4s ease-out both;
+        }
+
+        @keyframes write {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+        }
 
         /* status chip (same pattern as the capture status chips in the design system) */
-        .status { margin: var(--s5) 0 0; min-height: 34px; }
+        .status {
+            margin: var(--s5) 0 0;
+            min-height: 34px;
+        }
+
         .chip {
             display: inline-flex;
             align-items: center;
@@ -394,7 +549,13 @@
             line-height: 1.4;
             animation: write .4s ease-out both;
         }
-        .chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--blue-ink); }
+
+        .chip i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--blue-ink);
+        }
 
         /* ---------- buttons ---------- */
         .actions {
@@ -405,6 +566,7 @@
             gap: var(--s3);
             margin-top: var(--s2);
         }
+
         .actions::before {
             content: "";
             position: absolute;
@@ -413,6 +575,7 @@
             background: linear-gradient(to top, var(--board) 55%, rgba(255, 239, 215, 0));
             pointer-events: none;
         }
+
         .btn {
             display: inline-flex;
             align-items: center;
@@ -428,30 +591,91 @@
             cursor: pointer;
             transition: background-color .18s, color .18s, border-color .18s, transform .12s, box-shadow .18s;
         }
-        .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--board), 0 0 0 5px var(--blue-ink); }
-        .btn-primary { flex: 1; background: var(--powder); border-color: rgba(69, 108, 121, .4); color: var(--ink); }
-        .btn-primary:hover { background: var(--blue-ink); border-color: var(--blue-ink); color: var(--paper); }
-        .btn-primary:active { background: var(--ink); border-color: var(--ink); color: var(--paper); transform: translateY(1px); }
-        .btn-primary[aria-busy="true"] { pointer-events: none; background: var(--ink); border-color: var(--ink); color: var(--paper); }
-        .btn-secondary { background: var(--surface); border-color: var(--line); color: var(--ink); }
-        .btn-secondary:hover { background: var(--sand); }
-        .btn-secondary:active { background: var(--sand-deep); transform: translateY(1px); }
+
+        .btn:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px var(--board), 0 0 0 5px var(--blue-ink);
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: var(--powder);
+            border-color: rgba(69, 108, 121, .4);
+            color: var(--ink);
+        }
+
+        .btn-primary:hover {
+            background: var(--blue-ink);
+            border-color: var(--blue-ink);
+            color: var(--paper);
+        }
+
+        .btn-primary:active {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: var(--paper);
+            transform: translateY(1px);
+        }
+
+        .btn-primary[aria-busy="true"] {
+            pointer-events: none;
+            background: var(--ink);
+            border-color: var(--ink);
+            color: var(--paper);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            border-color: var(--line);
+            color: var(--ink);
+        }
+
+        .btn-secondary:hover {
+            background: var(--sand);
+        }
+
+        .btn-secondary:active {
+            background: var(--sand-deep);
+            transform: translateY(1px);
+        }
 
         @media (max-width: 480px) {
-            .tag-dot { display: none; }
+            .tag-dot {
+                display: none;
+            }
         }
 
         /* ---------- wider screens: strips left, the note on the right ---------- */
         @media (min-width: 700px) {
-            .top-note { display: block; font-size: 30px; }
-            .tag-pill { font-size: 17px; padding: 6px 14px; }
-            .yes { font-size: 28px; }
-            .tag { margin-bottom: 40px; }
+            .top-note {
+                display: block;
+                font-size: 30px;
+            }
+
+            .tag-pill {
+                font-size: 17px;
+                padding: 6px 14px;
+            }
+
+            .yes {
+                font-size: 28px;
+            }
+
+            .tag {
+                margin-bottom: 40px;
+            }
         }
 
         @media (min-width: 1100px) {
-            :root { --w: clamp(120px, 11vw, 156px); }
-            .page { padding-top: var(--s6); padding-bottom: var(--s8); }
+            :root {
+                --w: clamp(120px, 11vw, 156px);
+            }
+
+            .page {
+                padding-top: var(--s6);
+                padding-bottom: var(--s8);
+            }
+
             .stage {
                 display: grid;
                 grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -461,14 +685,47 @@
                 align-items: start;
                 margin-top: var(--s5);
             }
-            .desk          { grid-column: 1 / 8;  grid-row: 1 / span 3; }
-            .intro         { grid-column: 8 / 13; grid-row: 1; padding-top: var(--s4); }
-            .postcard-wrap { grid-column: 8 / 13; grid-row: 2; margin-top: var(--s5); }
-            .actions       { grid-column: 8 / 13; grid-row: 3; position: static; margin-top: var(--s4); max-width: 560px; }
-            .actions::before { display: none; }
-            .intro h1 { font-size: clamp(60px, 5.4vw, 80px); }
-            .strips { padding-top: var(--s5); }
-            .status { margin-top: var(--s4); }
+
+            .desk {
+                grid-column: 1 / 8;
+                grid-row: 1 / span 3;
+            }
+
+            .intro {
+                grid-column: 8 / 13;
+                grid-row: 1;
+                padding-top: var(--s4);
+            }
+
+            .postcard-wrap {
+                grid-column: 8 / 13;
+                grid-row: 2;
+                margin-top: var(--s5);
+            }
+
+            .actions {
+                grid-column: 8 / 13;
+                grid-row: 3;
+                position: static;
+                margin-top: var(--s4);
+                max-width: 560px;
+            }
+
+            .actions::before {
+                display: none;
+            }
+
+            .intro h1 {
+                font-size: clamp(60px, 5.4vw, 80px);
+            }
+
+            .strips {
+                padding-top: var(--s5);
+            }
+
+            .status {
+                margin-top: var(--s4);
+            }
         }
 
         @media (min-width: 1320px) {
@@ -481,12 +738,30 @@
                 gap: var(--s2);
                 pointer-events: none;
             }
-            .loose svg { width: 54px; height: auto; transform: rotate(-12deg); filter: drop-shadow(0 4px 5px rgba(86, 51, 25, .28)); }
-            .loose span { font-family: var(--hand); font-size: 28px; color: var(--blue-ink); transform: rotate(-7deg); }
+
+            .loose svg {
+                width: 54px;
+                height: auto;
+                transform: rotate(-12deg);
+                filter: drop-shadow(0 4px 5px rgba(86, 51, 25, .28));
+            }
+
+            .loose span {
+                font-family: var(--hand);
+                font-size: 28px;
+                color: var(--blue-ink);
+                transform: rotate(-7deg);
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition-duration: .01ms !important;
+            }
         }
 
         /* Photostrip image sizing */
@@ -518,210 +793,221 @@
         }
     </style>
 </head>
+
 <body>
 
-{{-- shared SVG bits: brand stamp, postmark ring, inky texture --}}
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-        <mask id="perf" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="120">
-            <rect width="100" height="120" fill="#fff"/>
-            @for ($i = 0; $i < 10; $i++)
-                <circle cx="{{ 5 + $i * 10 }}" cy="0" r="3.6" fill="#000"/>
-                <circle cx="{{ 5 + $i * 10 }}" cy="120" r="3.6" fill="#000"/>
-            @endfor
-            @for ($i = 0; $i < 12; $i++)
-                <circle cx="0" cy="{{ 5 + $i * 10 }}" r="3.6" fill="#000"/>
-                <circle cx="100" cy="{{ 5 + $i * 10 }}" r="3.6" fill="#000"/>
-            @endfor
-        </mask>
+    {{-- shared SVG bits: brand stamp, postmark ring, inky texture --}}
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <mask id="perf" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="120">
+                <rect width="100" height="120" fill="#fff" />
+                @for ($i = 0; $i < 10; $i++)
+                    <circle cx="{{ 5 + $i * 10 }}" cy="0" r="3.6" fill="#000" />
+                    <circle cx="{{ 5 + $i * 10 }}" cy="120" r="3.6" fill="#000" />
+                @endfor
+                @for ($i = 0; $i < 12; $i++)
+                    <circle cx="0" cy="{{ 5 + $i * 10 }}" r="3.6" fill="#000" />
+                    <circle cx="100" cy="{{ 5 + $i * 10 }}" r="3.6" fill="#000" />
+                @endfor
+            </mask>
 
-        <style>
-            .st-t { font-family: "Dawning of a New Day", cursive; font-size: 17px; fill: #563319; stroke: #563319; stroke-width: .5px; }
-            .rt   { font-family: "Aquifer", Georgia, serif; font-size: 9px; letter-spacing: 1.45px; }
-        </style>
+            <style>
+                .st-t {
+                    font-family: "Dawning of a New Day", cursive;
+                    font-size: 17px;
+                    fill: #563319;
+                    stroke: #563319;
+                    stroke-width: .5px;
+                }
 
-        <symbol id="stamp" viewBox="0 0 100 120">
-            <g mask="url(#perf)"><rect width="100" height="120" fill="#563319"/></g>
-            <rect x="11" y="11" width="78" height="98" fill="#FFEFD7"/>
-            <rect x="19" y="46" width="62" height="42" rx="7" fill="#9BBBC5"/>
-            <rect x="30" y="39" width="17" height="10" rx="3" fill="#9BBBC5"/>
-            <circle cx="71" cy="55" r="4.5" fill="#563319"/>
-            <text class="st-t" x="50" y="68" text-anchor="middle">Postal</text>
-            <text class="st-t" x="50" y="85" text-anchor="middle">Club</text>
-        </symbol>
+                .rt {
+                    font-family: "Aquifer", Georgia, serif;
+                    font-size: 9px;
+                    letter-spacing: 1.45px;
+                }
+            </style>
 
-        <symbol id="stamp-heart" viewBox="0 0 100 120">
-            <g mask="url(#perf)"><rect width="100" height="120" fill="#DB7476"/></g>
-            <rect x="11" y="11" width="78" height="98" fill="#FFF7EB"/>
-            <path d="M50 88 C20 66 22 36 40 36 C46 36 50 40 50 45 C50 40 54 36 60 36 C78 36 80 66 50 88 Z" fill="#DB7476"/>
-        </symbol>
+            <symbol id="stamp" viewBox="0 0 100 120">
+                <g mask="url(#perf)">
+                    <rect width="100" height="120" fill="#563319" />
+                </g>
+                <rect x="11" y="11" width="78" height="98" fill="#FFEFD7" />
+                <rect x="19" y="46" width="62" height="42" rx="7" fill="#9BBBC5" />
+                <rect x="30" y="39" width="17" height="10" rx="3" fill="#9BBBC5" />
+                <circle cx="71" cy="55" r="4.5" fill="#563319" />
+                <text class="st-t" x="50" y="68" text-anchor="middle">Postal</text>
+                <text class="st-t" x="50" y="85" text-anchor="middle">Club</text>
+            </symbol>
 
-        <path id="pm-path" d="M12,60 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/>
-        <symbol id="pm-ring" viewBox="0 0 120 120">
-            <g fill="none" stroke="currentColor">
-                <circle cx="60" cy="60" r="57.5" stroke-width="2.4"/>
-                <circle cx="60" cy="60" r="42" stroke-width="1.4"/>
-            </g>
-            <text class="rt" fill="currentColor"><textPath href="#pm-path">POSTAL CLUB PHOTOBOOTH • SENT WITH LOVE • </textPath></text>
-        </symbol>
+            <symbol id="stamp-heart" viewBox="0 0 100 120">
+                <g mask="url(#perf)">
+                    <rect width="100" height="120" fill="#DB7476" />
+                </g>
+                <rect x="11" y="11" width="78" height="98" fill="#FFF7EB" />
+                <path d="M50 88 C20 66 22 36 40 36 C46 36 50 40 50 45 C50 40 54 36 60 36 C78 36 80 66 50 88 Z"
+                    fill="#DB7476" />
+            </symbol>
 
-        {{-- rough, slightly broken ink edge for the postmarks --}}
-        <filter id="inky" x="-10%" y="-10%" width="120%" height="120%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="grain"/>
-            <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4.5 3.5" result="holes"/>
-            <feComposite in="SourceGraphic" in2="holes" operator="in" result="speckled"/>
-            <feTurbulence type="turbulence" baseFrequency="0.04" numOctaves="2" seed="3" result="warp"/>
-            <feDisplacementMap in="speckled" in2="warp" scale="3" xChannelSelector="R" yChannelSelector="G"/>
-        </filter>
-    </defs>
-</svg>
+            <path id="pm-path" d="M12,60 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0" />
+            <symbol id="pm-ring" viewBox="0 0 120 120">
+                <g fill="none" stroke="currentColor">
+                    <circle cx="60" cy="60" r="57.5" stroke-width="2.4" />
+                    <circle cx="60" cy="60" r="42" stroke-width="1.4" />
+                </g>
+                <text class="rt" fill="currentColor">
+                    <textPath href="#pm-path">POSTAL CLUB PHOTOBOOTH • SENT WITH LOVE • </textPath>
+                </text>
+            </symbol>
 
-<div class="shell">
+            {{-- rough, slightly broken ink edge for the postmarks --}}
+            <filter id="inky" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="grain" />
+                <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4.5 3.5"
+                    result="holes" />
+                <feComposite in="SourceGraphic" in2="holes" operator="in" result="speckled" />
+                <feTurbulence type="turbulence" baseFrequency="0.04" numOctaves="2" seed="3" result="warp" />
+                <feDisplacementMap in="speckled" in2="warp" scale="3" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+        </defs>
+    </svg>
 
-    <img
-        class="deco-pm"
-        src="{{ asset('images/postal/postmark.png') }}"
-        alt=""
-        aria-hidden="true"
-    >
+    <div class="shell">
 
-    <div class="page">
+        <img class="deco-pm" src="{{ asset('images/postal/postmark.png') }}" alt="" aria-hidden="true">
 
-        <header class="lp-nav">
-            <a class="lp-logo" href="{{ $backUrl }}" aria-label="Postal Club home">
-                <img
-                    class="lp-logo-stamp"
-                    src="{{ asset('images/postal/stamp.png') }}"
-                    alt="Postal Club"
-                >
-                <span class="lp-logo-word">Postal Club</span>
-            </a>
+        <div class="page">
 
-            <nav class="lp-menu" aria-label="Account navigation">
-                @auth
-                    <details class="lp-account">
-                        <summary>
-                            My Account <span class="lp-account-arrow">⌄</span>
-                        </summary>
+            <header class="lp-nav">
+                <a class="lp-logo" href="{{ $backUrl }}" aria-label="Postal Club home">
+                    <img class="lp-logo-stamp" src="{{ asset('images/postal/stamp.png') }}" alt="Postal Club">
+                    <span class="lp-logo-word">Postal Club</span>
+                </a>
 
-                        <div class="lp-account-dropdown">
-                            <form method="POST" action="{{ route('logout') }}">
-                                @csrf
-                                <button type="submit">Log out</button>
-                            </form>
-                        </div>
-                    </details>
-                @else
-                    <a href="{{ route('login') }}" class="lp-nav-login">Log in</a>
-                @endauth
-            </nav>
-        </header>
+                <nav class="lp-menu" aria-label="Account navigation">
+                    @auth
+                        <details class="lp-account">
+                            <summary>
+                                My Account <span class="lp-account-arrow">⌄</span>
+                            </summary>
 
-        <form class="stage" id="frame-form" method="POST" action="{{ $nextUrl }}">
-            @csrf
+                            <div class="lp-account-dropdown">
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
+                                    <button type="submit">Log out</button>
+                                </form>
+                            </div>
+                        </details>
+                    @else
+                        <a href="{{ route('login') }}" class="lp-nav-login">Log in</a>
+                    @endauth
+                </nav>
+            </header>
 
-            <div class="intro">
-                <h1 id="pick-title">
-                    <span>Pick your</span>
-                    <span class="l2">frame.<span class="scrawl" aria-hidden="true">no wrong answers</span></span>
-                </h1>
-                <p class="lede">Choose the frame your photos will sit in.</p>
-            </div>
+            <form class="stage" id="frame-form" method="POST" action="{{ $nextUrl }}">
+                @csrf
 
-            {{-- the three strips --}}
-            <fieldset class="desk">
-                <legend class="sr">Choose one frame</legend>
+                <div class="intro">
+                    <h1 id="pick-title">
+                        <span>Pick your</span>
+                        <span class="l2">frame.<span class="scrawl" aria-hidden="true">no wrong answers</span></span>
+                    </h1>
+                    <p class="lede">Choose the frame your photos will sit in.</p>
+                </div>
 
-                <div class="strips">
-                    @foreach ($frames as $f)
-                        <input class="sr" type="radio" name="frame"
-                            id="frame-{{ $f['id'] }}" value="{{ $f['db_id'] }}"
-                            data-name="{{ $f['name'] }}"
-                            @checked($selected === (string) $f['db_id'])>
+                {{-- the three strips --}}
+                <fieldset class="desk">
+                    <legend class="sr">Choose one frame</legend>
 
-                        <label class="pick" for="frame-{{ $f['id'] }}"
-                            style="--i:{{ $loop->index }};--tilt:{{ $f['tilt'] }};--drop:{{ $f['drop'] }};--tape-rot:{{ $f['tape_rot'] }};{{ $vars($f) }}">
-                            <span class="board">
-                                <span class="ring" aria-hidden="true"></span>
-                                <span class="strip">
-                                    <span class="tape tape-{{ $f['tape'] }}" aria-hidden="true"></span>
-                                    <span class="strip-art">
-                                        <img
-                                            src="{{ asset($f['img']) }}"
-                                            alt=""
-                                            draggable="false"
-                                            decoding="async"
-                                        >
+                    <div class="strips">
+                        @foreach ($frames as $f)
+                            <input class="sr" type="radio" name="frame" id="frame-{{ $f['id'] }}" value="{{ $f['db_id'] }}"
+                                data-name="{{ $f['name'] }}" data-slug="{{ $f['id'] }}" @checked($selected === (string) $f['db_id'])>
+
+                            <label class="pick" for="frame-{{ $f['id'] }}"
+                                style="--i:{{ $loop->index }};--tilt:{{ $f['tilt'] }};--drop:{{ $f['drop'] }};--tape-rot:{{ $f['tape_rot'] }};{{ $vars($f) }}">
+                                <span class="board">
+                                    <span class="ring" aria-hidden="true"></span>
+                                    <span class="strip">
+                                        <span class="tape tape-{{ $f['tape'] }}" aria-hidden="true"></span>
+                                        <span class="strip-art">
+                                            <img src="{{ asset($f['img']) }}" alt="" draggable="false" decoding="async">
+                                        </span>
                                     </span>
                                 </span>
+                                <span class="tag">
+                                    <span class="tag-pill"><i class="tag-dot" aria-hidden="true"></i>{{ $f['name'] }}</span>
+                                    <span class="yes" aria-hidden="true">this one!</span>
+                                </span>
+                            </label>
+                        @endforeach
+                    </div>
+
+                    <div class="loose" aria-hidden="true">
+                        <svg viewBox="0 0 100 120">
+                            <use href="#stamp-heart" />
+                        </svg>
+                        <span>xoxo,</span>
+                    </div>
+                </fieldset>
+
+                {{-- live postcard preview --}}
+                <div class="postcard-wrap">
+                    <div class="postcard">
+                        @foreach ($frames as $f)
+                            <img class="postcard-preview" data-for="{{ $f['id'] }}"
+                                src="{{ asset('images/postal/postcard-preview-' . $f['id'] . '.png') }}"
+                                alt="{{ $f['name'] }} postcard preview" draggable="false">
+                        @endforeach
+                    </div>
+
+                    <p class="status">
+                        @foreach ($frames as $f)
+                            <span data-for="{{ $f['id'] }}">
+                                <span class="chip">
+                                    <i></i>{{ $f['name'] }} frame picked
+                                </span>
                             </span>
-                            <span class="tag">
-                                <span class="tag-pill"><i class="tag-dot" aria-hidden="true"></i>{{ $f['name'] }}</span>
-                                <span class="yes" aria-hidden="true">this one!</span>
-                            </span>
-                        </label>
-                    @endforeach
+                        @endforeach
+                    </p>
                 </div>
 
-                <div class="loose" aria-hidden="true">
-                    <svg viewBox="0 0 100 120"><use href="#stamp-heart"/></svg>
-                    <span>xoxo,</span>
-                </div>
-            </fieldset>
-
-            {{-- live postcard preview --}}
-            <div class="postcard-wrap">
-                <div class="postcard">
-                    @foreach ($frames as $f)
-                        <img
-                            class="postcard-preview"
-                            data-for="{{ $f['id'] }}"
-                            src="{{ asset('images/postal/postcard-preview-' . $f['id'] . '.png') }}"
-                            alt="{{ $f['name'] }} postcard preview"
-                            draggable="false"
-                        >
-                    @endforeach
+                <div class="actions">
+                    <button type="submit" class="btn btn-primary">Open the booth</button>
+                    <a class="btn btn-secondary" href="{{ $backUrl }}">Back</a>
                 </div>
 
-                <p class="status">
-                    @foreach ($frames as $f)
-                        <span data-for="{{ $f['id'] }}">
-                            <span class="chip">
-                                <i></i>{{ $f['name'] }} frame picked
-                            </span>
-                        </span>
-                    @endforeach
-                </p>
-            </div>
+                <p class="sr" id="frame-live" role="status" aria-live="polite"></p>
+            </form>
 
-            <div class="actions">
-                <button type="submit" class="btn btn-primary">Open the booth</button>
-                <a class="btn btn-secondary" href="{{ $backUrl }}">Back</a>
-            </div>
-
-            <p class="sr" id="frame-live" role="status" aria-live="polite"></p>
-        </form>
-
+        </div>
     </div>
-</div>
 
-<script>
-    (function () {
-        var form = document.getElementById('frame-form');
-        var live = document.getElementById('frame-live');
-        var submit = form.querySelector('button[type="submit"]');
+    <script>
+        (function () {
+            var form = document.getElementById('frame-form');
+            var live = document.getElementById('frame-live');
+            var submit = form.querySelector('button[type="submit"]');
 
-        form.addEventListener('change', function (e) {
-            if (e.target.name !== 'frame') { return; }
-            live.textContent = e.target.getAttribute('data-name') + ' frame selected';
-            if (navigator.vibrate) { navigator.vibrate(10); }
-        });
+            function saveFrame() {
+                var c = form.querySelector('input[name="frame"]:checked');
+                if (c) { sessionStorage.setItem('selectedFrame', c.dataset.slug); }
+            }
+            saveFrame();
 
-        form.addEventListener('submit', function () {
-            submit.setAttribute('aria-busy', 'true');
-        });
-    })();
-</script>
+            form.addEventListener('change', function (e) {
+                if (e.target.name !== 'frame') { return; }
+                saveFrame();
+                live.textContent = e.target.getAttribute('data-name') + ' frame selected';
+                if (navigator.vibrate) { navigator.vibrate(10); }
+            });
+
+            form.addEventListener('submit', function () {
+                saveFrame();
+                submit.setAttribute('aria-busy', 'true');
+            });
+        })();
+    </script>
 
 </body>
+
 </html>

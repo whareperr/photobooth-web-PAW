@@ -7,7 +7,7 @@
 @tailwind utilities;
 
 /* =================================
-   POSTAL CLUB - DESIGN TOKENS
+   POSTAL CLUB
 ================================= */
 
 :root {
@@ -424,13 +424,11 @@ body {
     min-height: 0;
     flex: 1;
 
-    background-image: repeating-linear-gradient(
-        to bottom,
-        transparent 0,
-        transparent 32px,
-        var(--color-ink) 32px,
-        var(--color-ink) 33px
-    );
+    background-image: repeating-linear-gradient(to bottom,
+            transparent 0,
+            transparent 32px,
+            var(--color-ink) 32px,
+            var(--color-ink) 33px);
 
     background-size: calc(100% - 20px) 100%;
     background-position: 20px 0;
@@ -477,10 +475,7 @@ body {
 
 .photo-layer.is-front {
     transform:
-        translateX(-50%)
-        translateY(-12px)
-        rotate(0deg)
-        scale(1.04);
+        translateX(-50%) translateY(-12px) rotate(0deg) scale(1.04);
 
     z-index: 3;
 
@@ -491,9 +486,7 @@ body {
 
 .postcard-layer.is-front {
     transform:
-        translate(-50%, -50%)
-        translateY(-12px)
-        scale(1.06);
+        translate(-50%, -50%) translateY(-12px) scale(1.06);
 
     z-index: 3;
 
@@ -643,6 +636,7 @@ body {
 /* ACCESSIBILITY: REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
+
     .photo-layer,
     .postcard-layer {
         transition: none;
@@ -1403,5 +1397,443 @@ body {
 
     .pc-app .pc-footer p:last-child {
         justify-self: center;
+    }
+}
+
+.strip-preview {
+    position: relative;
+    width: 220px;
+    aspect-ratio: 1219 / 4800;
+    margin: 0 auto;
+}
+
+.strip-photo {
+    position: absolute;
+    left: 8.942%;
+    width: 83.675%;
+    height: 28.333%;
+    object-fit: cover;
+}
+
+.strip-photo:nth-child(1) {
+    top: 6.667%;
+}
+
+.strip-photo:nth-child(2) {
+    top: 35.833%;
+}
+
+.strip-photo:nth-child(3) {
+    top: 65%;
+}
+
+.strip-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.strip-preview {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.strip-photo {
+    position: absolute;
+    left: 8.942%;
+    width: 83.675%;
+    height: 28.333%;
+    object-fit: cover;
+    display: block;
+}
+.strip-photo:nth-child(1) { top: 6.667%; }
+.strip-photo:nth-child(2) { top: 35.833%; }
+.strip-photo:nth-child(3) { top: 65%; }
+
+.strip-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    user-select: none;
+}
+
+.photo-preview {
+    --strip-h: 620px;
+    width: calc(var(--strip-h) * 0.253958);
+    height: var(--strip-h);
+    max-width: 100%;
+    aspect-ratio: auto;
+    margin: 0 auto;
+    background-color: transparent;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+.photo-preview .strip-preview {
+    position: absolute;
+    inset: 0;
+    animation: photoSlideDown 1.2s cubic-bezier(0.34, 1.3, 0.64, 1) both;
+}
+
+/* --- FINAL: strip + postcard --- */
+.final-preview {
+    width: 440px;
+    height: 600px;
+}
+
+.photo-layer {
+    --strip-h: 560px;
+    width: calc(var(--strip-h) * 0.253958);
+    height: var(--strip-h);
+    top: 20px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    filter: drop-shadow(0 4px 8px rgba(86, 51, 25, 0.25));
+}
+
+.photo-layer.is-front {
+    box-shadow: none;
+    filter: drop-shadow(0 12px 16px rgba(86, 51, 25, 0.3));
+}
+
+.postcard-layer {
+    width: 400px;
+    height: auto;
+    aspect-ratio: 1648 / 1120;
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    container-type: inline-size;
+    filter: drop-shadow(0 6px 10px rgba(86, 51, 25, 0.3));
+}
+
+.postcard-layer.is-front {
+    box-shadow: none;
+    filter: drop-shadow(0 14px 16px rgba(86, 51, 25, 0.35));
+}
+
+/* semua ukuran di dalam postcard pakai cqw, jadi ikut mengecil/membesar */
+.pc {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 0.5cqw;
+    background: repeating-linear-gradient(
+        135deg,
+        #DB7476 0 1.8cqw,
+        #FFF7EB 1.8cqw 3cqw,
+        #456C79 3cqw 4.8cqw,
+        #FFF7EB 4.8cqw 6cqw
+    );
+}
+
+.pc-paper {
+    position: absolute;
+    inset: 1.8cqw;
+    overflow: hidden;
+    background-color: #FFF7EB;
+    background-image: url('/images/postal/paper.jpg');
+    background-size: cover;
+    background-blend-mode: multiply;
+}
+
+.pc-strip {
+    position: absolute;
+    left: 2.5cqw;
+    top: -24cqw;
+    width: 33cqw;
+    height: calc(33cqw / 0.253958);
+    transform: rotate(-6deg);
+    filter: drop-shadow(0 0.6cqw 0.8cqw rgba(86, 51, 25, 0.3));
+}
+
+.pc-postmark {
+    position: absolute;
+    left: 29cqw;
+    top: 8cqw;
+    width: 22cqw;
+    opacity: 0.75;
+    mix-blend-mode: multiply;
+    transform: rotate(8deg);
+    pointer-events: none;
+}
+
+.pc-title {
+    position: absolute;
+    left: 50.5cqw;
+    top: 6.2cqw;
+    transform: translateX(-50%);
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 4.2cqw;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--color-ink);
+}
+
+.pc-stamp {
+    position: absolute;
+    left: 77.5cqw;
+    top: 4cqw;
+    width: 14.6cqw;
+    height: auto;
+}
+
+.pc-divider {
+    position: absolute;
+    left: 50.5cqw;
+    top: 20.5cqw;
+    height: 43cqw;
+    border-left: 0.15cqw solid var(--color-ink);
+}
+
+.pc-note {
+    position: absolute;
+    left: 52cqw;
+    width: 42cqw;
+    top: 34.6cqw;
+    height: 17.2cqw;
+    margin: 0;
+    font-family: 'Dawning of a New Day', cursive;
+    font-size: 3.3cqw;
+    line-height: 4.3cqw;
+    color: var(--color-ink);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow: hidden;
+    background-image: linear-gradient(
+        to bottom,
+        transparent calc(100% - 1px),
+        rgba(86, 51, 25, 0.85) calc(100% - 1px)
+    );
+    background-size: 100% 4.3cqw;
+    background-repeat: repeat-y;
+}
+
+.pc-date {
+    position: absolute;
+    left: 70cqw;
+    top: 56.5cqw;
+    font-family: 'Dawning of a New Day', cursive;
+    font-size: 3cqw;
+    color: var(--color-ink);
+}
+
+@media (max-width: 480px) {
+    .photo-preview { --strip-h: 520px; }
+    .final-preview { width: 100%; max-width: 360px; height: 560px; }
+    .photo-layer { --strip-h: 520px; width: calc(var(--strip-h) * 0.253958); height: var(--strip-h); }
+    .postcard-layer { width: min(340px, 92vw); height: auto; }
+}
+
+/* Ukuran dan posisi postcard */
+.postcard-layer {
+    display: block;
+    width: 400px;
+    height: auto;
+    aspect-ratio: 3 / 2;
+
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+
+    container-type: inline-size;
+    overflow: visible;
+
+    filter: drop-shadow(0 6px 10px rgba(86, 51, 25, 0.3));
+}
+
+/* Postcard asli dari Figma */
+.postal-postcard {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    container-type: inline-size;
+    overflow: hidden;
+}
+
+.postal-postcard__artwork {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Catatan pengguna */
+.postal-postcard__note {
+    position: absolute;
+    box-sizing: border-box;
+
+    left: 54.277778%;
+    top: 54.25%;
+    width: 42.222222%;
+
+    margin: 0;
+    padding: 0;
+
+   font-family: 'Postal Dawning', cursive;
+    font-size: 2.888889cqw;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 4.444444cqw;
+    letter-spacing: 0;
+
+    color: #563319;
+    text-align: justify;
+    text-align-last: left;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    max-height: 17.777778cqw;
+    overflow: hidden;
+}
+
+/* Postcard ketika berada di depan */
+.postcard-layer.is-front {
+    filter: drop-shadow(0 14px 16px rgba(86, 51, 25, 0.35));
+}
+
+/* Ukuran layar kecil */
+@media (max-width: 480px) {
+    .postcard-layer {
+        width: min(360px, 100%);
+    }
+}
+
+/* FINAL PHOTO - POSTCARD SVG */
+
+.postcard-layer {
+    display: block;
+    width: 400px;
+    height: auto;
+    aspect-ratio: 1648 / 1120;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    container-type: inline-size;
+    overflow: visible;
+    filter: drop-shadow(0 6px 10px rgba(86, 51, 25, 0.3));
+}
+
+.postcard-layer .final-postcard {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1648 / 1120;
+    container-type: inline-size;
+}
+
+.postcard-layer .final-postcard__art {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.postcard-layer .final-postcard__art > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.postcard-layer .final-postcard #final-note {
+    position: absolute;
+    left: 52.18%;
+    top: 51.16%;
+    width: 42.72%;
+    height: 25.9%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #563319;
+    font-family: 'Postal Dawning', cursive;
+    font-weight: 400;
+    font-size: 2.888889cqw;
+    line-height: 4.444444cqw;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.postcard-layer.is-front {
+    filter: drop-shadow(0 14px 16px rgba(86, 51, 25, 0.35));
+}
+
+@media (max-width: 480px) {
+    .postcard-layer {
+        width: min(340px, 92vw);
+    }
+}
+
+
+/* FINAL PHOTO - PHOTO STRIP */
+.final-preview .photo-layer {
+    display: block;
+    --strip-h: 560px;
+
+    width: calc(var(--strip-h) * 0.253958);
+    height: var(--strip-h);
+
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+
+    filter: drop-shadow(0 4px 8px rgba(86, 51, 25, 0.25));
+}
+
+.final-preview .photo-layer .strip-preview {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1219 / 4800;
+}
+
+.final-preview .photo-layer .strip-photo {
+    position: absolute;
+    left: 8.942%;
+    width: 83.675%;
+    height: 28.333%;
+    object-fit: cover;
+    display: block;
+}
+
+.final-preview .photo-layer .strip-photo:nth-child(1) {
+    top: 6.667%;
+}
+
+.final-preview .photo-layer .strip-photo:nth-child(2) {
+    top: 35.833%;
+}
+
+.final-preview .photo-layer .strip-photo:nth-child(3) {
+    top: 65%;
+}
+
+.final-preview .photo-layer .strip-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    user-select: none;
+}
+
+@media (max-width: 480px) {
+    .final-preview .photo-layer {
+        --strip-h: 520px;
+        width: calc(var(--strip-h) * 0.253958);
+        height: var(--strip-h);
     }
 }
