@@ -5,10 +5,10 @@
         <p class="pc-letter-title">Consider this<br>your invitation.</p>
 
         <div class="pc-postcard">
-            <img 
-                class="pc-postcard-image" 
-                src="{{ asset('images/postal/postcard-preview-chocolate.png') }}"
-                alt="Postal Club postcard"
+            <img
+                class="pc-postcard-image"
+                src="{{ asset('images/postal/paper.jpg') }}"
+                alt="Postcard background"
             >
         </div>
 

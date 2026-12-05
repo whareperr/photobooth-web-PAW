@@ -122,8 +122,6 @@ html:has(.lp) { scroll-behavior: smooth; }
 .lp-button:hover { background: #adcad2; transform: translateY(-2px); }
 .lp-fine { opacity: .8; font-size: 12px; }
 
-.lp-hero-strip { position: absolute; top: 60px; }
-.lp-hero-strip > 
 .lp-hero-strip {
   position: absolute;
   top: 60px;
@@ -161,12 +159,6 @@ html:has(.lp) { scroll-behavior: smooth; }
   transform: rotate(5deg) translateX(12px);
 }
 
-.lp-hero-strip > p { margin-top: 20px; font-size: 28px; line-height: 1.5; white-space: nowrap; }
-.lp-hero-strip--left { left: clamp(56px, 7.2vw, 105px); }
-.lp-hero-strip--left > p { transform: rotate(-6deg) translateX(-25px); }
-.lp-hero-strip--right { right: clamp(56px, 7.2vw, 105px); }
-.lp-hero-strip--right > .lp-strip { transform: rotate(8deg); }
-.lp-hero-strip--right > p { transform: rotate(5deg) translateX(12px); }
 .lp-postmark {
   position: absolute; left: 6px; bottom: 82px;
   width: 90px; height: 90px; object-fit: contain; transform: rotate(-8deg);
@@ -195,7 +187,6 @@ html:has(.lp) { scroll-behavior: smooth; }
 .lp-strip--compact {
   --u: .773px;
 }
-
 
 .lp-collection { position: relative; padding: 56px clamp(32px, 6.7vw, 96px); background: var(--peach); }
 .lp-heading { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 32px; }
@@ -466,4 +457,3 @@ html:has(.lp) { scroll-behavior: smooth; }
   margin: 5px 0;
   background: #dfd2bf;
 }
-
