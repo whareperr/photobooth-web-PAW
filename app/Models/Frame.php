@@ -6,5 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Frame extends Model
 {
-    //
+    protected $fillable = [
+        'name',
+        'image_path'
+    ];
 }

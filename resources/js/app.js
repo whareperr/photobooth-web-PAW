@@ -1,8 +1,14 @@
+
+import Alpine from 'alpinejs';
+
+window.Alpine = Alpine;
+
+Alpine.start();
+
+
 document.addEventListener('DOMContentLoaded', function () {
 
-    // =================================
-    // EDITOR PAGE - NOTE & CHARACTER COUNTER
-    // =================================
+    // EDITOR PAGE - for NOTE & CHARACTER COUNTER
 
     const noteInput = document.getElementById('photo-note');
     const characterCounter = document.querySelector('.character-counter');
@@ -32,9 +38,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 
-    // =================================
-    // FINAL PHOTO PAGE - DISPLAY NOTE
-    // =================================
+    // FINAL PHOTO PAGE - to DISPLAY NOTE
 
     const finalNote = document.getElementById('final-note');
 
@@ -45,13 +49,12 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 
-    // =================================
-    // FINAL PHOTO PAGE - LAYER INTERACTION
-    // =================================
+    // FINAL PHOTO PAGE - this for LAYER INTERACTION
     const photoLayer = document.querySelector('.photo-layer');
     const postcardLayer = document.querySelector('.postcard-layer');
 
     if (photoLayer && postcardLayer) {
+
         // Foto berada di depan saat halaman pertama dibuka
         photoLayer.classList.add('is-front');
         postcardLayer.classList.remove('is-front');
@@ -67,9 +70,8 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-       // =================================
-    // FINAL PHOTO PAGE - DOWNLOAD
-    // =================================
+
+    // FINAL PHOTO PAGE - to DOWNLOAD
 
     const downloadButton = document.querySelector('.download-button');
     const finalPhotoImage = document.querySelector('.final-photo-image');
