@@ -64,7 +64,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#FFEFD7">
+    <meta name="theme-color" content="#FFF7EB">
     <title>Choose your frame - Postal Club</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,7 +89,7 @@
             --rose: #DB7476;
             --surface: #FFF7EB;
             /* derived */
-            --board: #FFEFD7;
+            --board: #FFF7EB;
             --powder-soft: #CFE2E8;
             --sand: #EFD8B3;
             --sand-deep: #D3B58A;
@@ -410,7 +410,7 @@
             position: absolute;
             z-index: -1;
             inset: -20px -20px -16px;
-            background: linear-gradient(to top, var(--board) 55%, rgba(255, 239, 215, 0));
+            background: linear-gradient(to top, var(--board) 55%,rgba(255, 247, 235, 0));
             pointer-events: none;
         }
         .btn {
