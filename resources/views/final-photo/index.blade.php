@@ -13,7 +13,7 @@
 
     <main class="final-container">
 
-        <div class="final-back">
+        <a href="{{ url('/dashboard') }}" class="final-back">
             <svg class="back-icon" viewBox="0 0 40 40"
                 xmlns="http://www.w3.org/2000/svg">
                 <circle cx="20" cy="20" r="17"
@@ -30,7 +30,7 @@
             </svg>
 
             <span>take photo again</span>
-        </div>
+</a>
 
         <section class="final-content">
 

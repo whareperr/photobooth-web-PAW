@@ -9,6 +9,10 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/booth', function () {
+    return view('booth.index');
+});
+
 Route::get('/editor', function () {
     return view('editor.index');
 });

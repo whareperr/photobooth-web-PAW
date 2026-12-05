@@ -11,6 +11,38 @@
 </head>
 <body>
 
+    <header class="lp-nav">
+        <a class="lp-logo" href="{{ url('/') }}" aria-label="Postal Club home">
+            <img class="lp-logo-stamp" src="{{ asset('images/postal/stamp.png') }}" alt="Postal Club">
+            <span class="lp-logo-word">Postal Club</span>
+        </a>
+
+        <nav class="lp-menu" aria-label="Primary navigation">
+            <a href="{{ url('/') }}">The Booth</a>
+
+            @auth
+                <details class="lp-account">
+                    <summary>My Account <span class="lp-account-arrow">⌄</span></summary>
+
+                    <div class="lp-account-dropdown">
+                        <a href="/my-profile">My Profile</a>
+                        <a href="/my-archive">My Archive</a>
+
+                        <div class="lp-account-divider"></div>
+
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit">Log out</button>
+                        </form>
+                    </div>
+                </details>
+            @else
+                <a href="{{ route('login') }}" class="lp-nav-login">Log in</a>
+            @endauth
+        </nav>
+    </header>
+
+
     <main class="editor-container">
 
         <!-- Bagian Preview Foto -->
