@@ -260,9 +260,9 @@ label:focus-visible {
 
 .actions {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 320px));
-    gap: 80px;
-    margin: 34px 0 0 43px;
+    grid-template-columns: repeat(3, minmax(0, 227px));
+    gap: 30px;
+    margin: 34px 0 0 29px;
 }
 
 .actions button {
@@ -282,6 +282,16 @@ label:focus-visible {
 
 #takePhotoBtn:hover:not(:disabled) {
     background: #704a2d;
+}
+
+#continueBtn {
+    border: 1px solid var(--teal);
+    background: var(--teal);
+    color: var(--surface);
+}
+
+#continueBtn:hover:not(:disabled) {
+    background: #385a66;
 }
 
 #deleteAllBtn {
@@ -399,7 +409,8 @@ label:focus-visible {
     }
 
     .actions {
-        gap: 20px;
+        grid-template-columns: 1fr;
+        gap: 12px;
         margin-left: 0;
     }
 
