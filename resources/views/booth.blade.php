@@ -10,6 +10,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Dawning+of+a+New+Day&family=Inter:wght@400;500&family=Tangerine&display=swap" rel="stylesheet">
 
+    <link rel="stylesheet" href="{{ asset('css/globals.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/styleguide.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/booth.css') }}">
 </head>
 
@@ -70,6 +73,7 @@
                     <!-- CAMERA BUTTONS -->
                     <div class="actions">
                         <button type="button" id="takePhotoBtn" disabled>Take Photo</button>
+                        <button type="button" id="continueBtn" data-edit-url="{{ url('/edit') }}" disabled>Continue to Edit Photo</button>
                         <button type="button" id="deleteAllBtn">Delete All</button>
                     </div>
 
@@ -128,6 +132,7 @@
         const openCameraBtn = document.getElementById('openCameraBtn');
         const takePhotoBtn = document.getElementById('takePhotoBtn');
         const deleteAllBtn = document.getElementById('deleteAllBtn');
+        const continueBtn = document.getElementById('continueBtn');
 
         const photoCanvas = document.getElementById('photoCanvas');
         const photoCounter = document.getElementById('photoCounter');
@@ -181,6 +186,9 @@
 
             photoCounter.textContent = `PHOTO ${count} / 3`;
             photoCounter.hidden = count === 0;
+
+            // Continue aktif kalau sudah ada minimal 1 foto
+            continueBtn.disabled = count === 0;
         }
 
         // Membuka kamera
@@ -356,6 +364,26 @@
             };
 
             reader.readAsDataURL(file);
+        });
+
+        // Lanjut ke halaman edit
+        continueBtn.addEventListener('click', function () {
+            if (getPhotoCount() === 0) {
+                return;
+            }
+
+            try {
+                sessionStorage.setItem(
+                    'postalClubPhotos',
+                    JSON.stringify(capturedPhotos)
+                );
+            } catch (error) {
+                console.error('Storage error:', error);
+                alert('Foto terlalu besar untuk dibawa ke halaman edit. Coba pakai foto yang lebih kecil.');
+                return;
+            }
+
+            window.location.href = continueBtn.dataset.editUrl;
         });
 
         // Delete semua foto
