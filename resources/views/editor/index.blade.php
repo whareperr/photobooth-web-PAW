@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -42,67 +43,76 @@
         </header>
     </div>
 
-
     <main class="editor-container">
 
-        <!-- Bagian Preview Foto -->
         <section class="preview-section">
-
             <h1>preview</h1>
 
             <div class="preview-card">
-
                 <div class="preview-header">
                     <p>See Your Photo</p>
                 </div>
 
-                <div class="photo-preview">
+                <div class="photo-preview" id="postcard-preview">
                     <div class="strip-preview">
-                        <img class="strip-photo"
-                            src="https://i.pinimg.com/736x/8f/65/91/8f6591c3ef673d66db6037418f0f273b.jpg" alt="">
-                        <img class="strip-photo"
-                            src="https://i.pinimg.com/736x/8f/65/91/8f6591c3ef673d66db6037418f0f273b.jpg" alt="">
-                        <img class="strip-photo"
-                            src="https://i.pinimg.com/736x/8f/65/91/8f6591c3ef673d66db6037418f0f273b.jpg" alt="">
-                        <img class="strip-frame" id="strip-frame" src="{{ asset('images/frames/chocolate.png') }}"
+                        <img id="photo-1" class="strip-photo" alt="Photo 1">
+                        <img id="photo-2" class="strip-photo" alt="Photo 2">
+                        <img id="photo-3" class="strip-photo" alt="Photo 3">
+
+                        <img
+                            class="strip-frame"
+                            id="strip-frame"
+                            src="{{ asset('images/frames/chocolate.png') }}"
                             alt="Frame">
                     </div>
                 </div>
-
             </div>
 
-            <button type="button" class="retake-button" onclick="window.location.href='/camera'">
+            <button
+                type="button"
+                class="retake-button"
+                onclick="window.location.href='/booth'">
                 Retake
             </button>
-
         </section>
 
-
-        <!-- Bagian Note -->
         <section class="note-section">
-
             <div class="note-heading">
                 <h2>Wanna add a note?</h2>
                 <p>Special to someone</p>
             </div>
 
             <div class="note-input-container">
-
                 <textarea id="photo-note" maxlength="50" placeholder="Write here..."></textarea>
-
-                <p class="character-counter">
-                    0/50 character
-                </p>
-
+                <p class="character-counter">0/50 character</p>
             </div>
 
             <button type="button" class="finish-button" onclick="window.location.href='/final-photo'">
                 Finish
             </button>
-
         </section>
 
     </main>
+
+    <script>
+        const savedPhotos = sessionStorage.getItem('postalClubPhotos');
+
+        if (savedPhotos) {
+            try {
+                const photos = JSON.parse(savedPhotos);
+
+                document.getElementById('photo-1').src = photos[0] || '';
+                document.getElementById('photo-2').src = photos[1] || '';
+                document.getElementById('photo-3').src = photos[2] || '';
+            } catch (error) {
+                alert('Data foto tidak valid. Silakan ambil foto kembali.');
+                window.location.href = '/booth';
+            }
+        } else {
+            alert('Foto tidak ditemukan. Silakan ambil foto terlebih dahulu.');
+            window.location.href = '/booth';
+        }
+    </script>
 
 </body>
 

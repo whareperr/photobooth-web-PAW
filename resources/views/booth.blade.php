@@ -73,7 +73,7 @@
                     <!-- CAMERA BUTTONS -->
                     <div class="actions">
                         <button type="button" id="takePhotoBtn" disabled>Take Photo</button>
-                        <button type="button" id="continueBtn" data-edit-url="{{ url('/edit') }}" disabled>Continue to Edit Photo</button>
+                        <button type="button" id="continueBtn" data-edit-url="{{ url('/editor') }}" disabled>Continue to Edit Photo</button>
                         <button type="button" id="deleteAllBtn">Delete All</button>
                     </div>
 
@@ -188,7 +188,7 @@
             photoCounter.hidden = count === 0;
 
             // Continue aktif kalau sudah ada minimal 1 foto
-            continueBtn.disabled = count === 0;
+            continueBtn.disabled = count !== 3;
         }
 
         // Membuka kamera
