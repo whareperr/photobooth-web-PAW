@@ -1,9 +1,7 @@
-
 <?php
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\FrameController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -35,19 +33,13 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
 
-    Route::get('/booth', function () {
-        return view('booth');
-    })->name('booth');
+    Route::match(['GET', 'POST'], '/photo', function (\Illuminate\Http\Request $request) {
+        if ($request->isMethod('POST')) {
+            session(['selected_frame' => $request->input('frame')]);
+        }
 
-    Route::post('/booth', function (Request $request) {
-        $request->validate([
-            'frame' => 'required|integer',
-        ]);
-
-        session(['selected_frame_id' => $request->frame]);
-
-        return redirect()->route('booth');
-    });
+        return view('photo');
+    })->name('photo');
 });
 
 require __DIR__ . '/auth.php';

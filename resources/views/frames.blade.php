@@ -63,7 +63,7 @@
         $selected = (string) ($frames[0]['db_id'] ?? '');
     }
 
-    $nextUrl = url('/booth');
+    $nextUrl = route('photo');
     $backUrl = url('/');
     $today = now()->format('d/m/Y');
 
@@ -884,6 +884,7 @@
                 </a>
 
                 <nav class="lp-menu" aria-label="Account navigation">
+                    <a href="{{ route('photo') }}">The Booth</a>
                     @auth
                         <details class="lp-account">
                             <summary>

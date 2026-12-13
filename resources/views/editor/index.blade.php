@@ -71,7 +71,7 @@
             <button
                 type="button"
                 class="retake-button"
-                onclick="window.location.href='/booth'">
+                onclick="window.location.href='/photo'">
                 Retake
             </button>
         </section>
@@ -95,22 +95,30 @@
     </main>
 
     <script>
-        const savedPhotos = sessionStorage.getItem('postalClubPhotos');
+            const savedPhotos = sessionStorage.getItem('capturedPhotos')
+        || sessionStorage.getItem('postalClubPhotos');
 
-        if (savedPhotos) {
-            try {
-                const photos = JSON.parse(savedPhotos);
+        const photoElements = [
+            document.getElementById('photo-1'),
+            document.getElementById('photo-2'),
+            document.getElementById('photo-3')
+        ];
 
-                document.getElementById('photo-1').src = photos[0] || '';
-                document.getElementById('photo-2').src = photos[1] || '';
-                document.getElementById('photo-3').src = photos[2] || '';
-            } catch (error) {
-                alert('Data foto tidak valid. Silakan ambil foto kembali.');
-                window.location.href = '/booth';
+        try {
+            const photos = JSON.parse(savedPhotos || 'null');
+
+            if (!Array.isArray(photos) || photos.length !== 3 || photos.some(photo => !photo)) {
+                throw new Error('Data foto tidak lengkap');
             }
-        } else {
-            alert('Foto tidak ditemukan. Silakan ambil foto terlebih dahulu.');
-            window.location.href = '/booth';
+
+            photos.forEach((photo, index) => {
+                photoElements[index].src = photo;
+            });
+
+        } catch (error) {
+            console.error('Editor gagal membaca foto:', error);
+            alert('Foto tidak ditemukan atau tidak valid.');
+            window.location.href = '/photo';
         }
     </script>
 

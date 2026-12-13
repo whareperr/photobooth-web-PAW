@@ -64,8 +64,17 @@ document.addEventListener('DOMContentLoaded', function () {
         let savedPhotos = [];
 
         try {
-            savedPhotos = JSON.parse(sessionStorage.getItem('capturedPhotos') || '[]');
+            const photos =
+                sessionStorage.getItem('capturedPhotos') ||
+                sessionStorage.getItem('postalClubPhotos');
+
+            savedPhotos = JSON.parse(photos || '[]');
+
+            if (!Array.isArray(savedPhotos)) {
+                savedPhotos = [];
+            }
         } catch (error) {
+            console.error('Gagal membaca foto:', error);
             savedPhotos = [];
         }
 
@@ -124,6 +133,18 @@ document.addEventListener('DOMContentLoaded', function () {
         postcardLayer.addEventListener('click', function () {
             postcardLayer.classList.add('is-front');
             photoLayer.classList.remove('is-front');
+        });
+    }
+
+
+    // "take photo again" = mulai dari awal, hapus foto & note lama
+    const backLink = document.querySelector('.final-back');
+
+    if (backLink) {
+        backLink.addEventListener('click', function () {
+            sessionStorage.removeItem('capturedPhotos');
+            sessionStorage.removeItem('postalClubPhotos');
+            sessionStorage.removeItem('photoNote');
         });
     }
 

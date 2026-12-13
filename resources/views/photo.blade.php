@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,11 +9,11 @@
     {{-- Fonts used by booth.css (remove if already loaded in globals/styleguide) --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Dawning+of+a+New+Day&family=Inter:wght@400;500&family=Tangerine&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="{{ asset('css/globals.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/styleguide.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Dawning+of+a+New+Day&family=Inter:wght@400;500&family=Tangerine&display=swap"
+        rel="stylesheet">
+    
+    @vite(['resources/css/app.css', 'resources/js/app.js'])    
     <link rel="stylesheet" href="{{ asset('css/booth.css') }}">
 </head>
 
@@ -21,15 +22,33 @@
     <div class="postal-club-kamera">
 
         <!-- HEADER -->
-        <header class="navigation">
-            <div class="from-the-postal-club">
-                <div class="text-wrapper">A LITTLE MOMENT, FOREVER.</div>
-                <p class="div">Your friendly, online photo booth.</p>
-            </div>
+        <header class="lp-nav">
+            <a class="lp-logo" href="{{ url('/') }}" aria-label="Postal Club home">
+                <img class="lp-logo-stamp" src="{{ asset('images/postal/stamp.png') }}" alt="Postal Club">
+                <span class="lp-logo-word">Postal Club</span>
+            </a>
 
-            <img class="postal-club-stamp" src="{{ asset('images/camera/postal-club-stamp-logo.png') }}" alt="Postal Club">
+            <nav class="lp-menu" aria-label="Primary navigation">
+                <a href="{{ route('photo') }}">The Booth</a>
+
+                @auth
+                    <details class="lp-account">
+                        <summary>
+                            My Account <span class="lp-account-arrow">⌄</span>
+                        </summary>
+
+                        <div class="lp-account-dropdown">
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit">Log out</button>
+                            </form>
+                        </div>
+                    </details>
+                @else
+                    <a href="{{ route('login') }}" class="lp-nav-login">Log in</a>
+                @endauth
+            </nav>
         </header>
-
         <!-- MAIN CAMERA PAGE -->
         <main class="kamera">
 
@@ -73,7 +92,8 @@
                     <!-- CAMERA BUTTONS -->
                     <div class="actions">
                         <button type="button" id="takePhotoBtn" disabled>Take Photo</button>
-                        <button type="button" id="continueBtn" data-edit-url="{{ url('/editor') }}" disabled>Continue to Edit Photo</button>
+                        <button type="button" id="continueBtn" data-edit-url="{{ url('/editor') }}" disabled>Continue to
+                            Edit Photo</button>
                         <button type="button" id="deleteAllBtn">Delete All</button>
                     </div>
 
@@ -164,6 +184,31 @@
             grayscale: 'grayscale(100%)'
         };
 
+        // sessionStorage cuma muat sekitar 5 MB, jadi foto diperkecil dulu
+        const MAX_SIZE = 1200;
+
+        function toPhotoData(source, width, height) {
+            const scale = Math.min(1, MAX_SIZE / Math.max(width, height));
+
+            photoCanvas.width = Math.round(width * scale);
+            photoCanvas.height = Math.round(height * scale);
+
+            const context = photoCanvas.getContext('2d');
+            context.filter = filters[selectedFilter];
+            context.drawImage(source, 0, 0, photoCanvas.width, photoCanvas.height);
+            context.filter = 'none';
+
+            return photoCanvas.toDataURL('image/jpeg', 0.85);
+        }
+
+        // Ambil lagi foto yang sudah ada (misalnya setelah klik Retake di editor)
+        try {
+            const saved = JSON.parse(sessionStorage.getItem('capturedPhotos') || '[]');
+            capturedPhotos = [0, 1, 2].map(i => saved[i] || null);
+        } catch (error) {
+            console.error('Storage error:', error);
+        }
+
         // Menghitung jumlah foto
         function getPhotoCount() {
             return capturedPhotos.filter(photo => photo !== null).length;
@@ -188,7 +233,7 @@
             photoCounter.hidden = count === 0;
 
             // Continue aktif kalau sudah ada minimal 1 foto
-            continueBtn.disabled = count !== 3;
+            continueBtn.disabled = count === 0;
         }
 
         // Membuka kamera
@@ -258,7 +303,23 @@
 
                 retakeButton.addEventListener('click', function () {
                     retakeIndex = index;
+
+
+                    camera.hidden = false;
+                    cameraPlaceholder.hidden = true;
+
+
+                    if (!cameraStream) {
+                        openCameraBtn.click();
+                    }
+
                     updateTakeButton();
+
+
+                    camera.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
                 });
 
                 currentSlot.appendChild(retakeButton);
@@ -287,21 +348,10 @@
                 return;
             }
 
-            photoCanvas.width = camera.videoWidth;
-            photoCanvas.height = camera.videoHeight;
-
-            const context = photoCanvas.getContext('2d');
-
-            context.filter = filters[selectedFilter];
-
-            // Mengambil gambar tanpa membalik hasil foto
-            context.drawImage(camera, 0, 0, photoCanvas.width, photoCanvas.height);
-
-            context.filter = 'none';
-
-            const photoData = photoCanvas.toDataURL('image/jpeg', 0.9);
+            const photoData = toPhotoData(camera, camera.videoWidth, camera.videoHeight);
 
             capturedPhotos[currentIndex] = photoData;
+            sessionStorage.setItem('capturedPhotos', JSON.stringify(capturedPhotos));
 
             renderPhotoSlot(currentIndex);
             updatePhotoCounter();
@@ -340,18 +390,8 @@
                 const image = new Image();
 
                 image.onload = function () {
-                    const canvas = document.createElement('canvas');
-
-                    canvas.width = image.naturalWidth;
-                    canvas.height = image.naturalHeight;
-
-                    const context = canvas.getContext('2d');
-
-                    context.filter = filters[selectedFilter];
-                    context.drawImage(image, 0, 0, canvas.width, canvas.height);
-                    context.filter = 'none';
-
-                    capturedPhotos[emptyIndex] = canvas.toDataURL('image/jpeg', 0.9);
+                    capturedPhotos[emptyIndex] = toPhotoData(image, image.naturalWidth, image.naturalHeight);
+                    sessionStorage.setItem('capturedPhotos', JSON.stringify(capturedPhotos));
 
                     renderPhotoSlot(emptyIndex);
                     updatePhotoCounter();
@@ -374,7 +414,7 @@
 
             try {
                 sessionStorage.setItem(
-                    'postalClubPhotos',
+                    'capturedPhotos',
                     JSON.stringify(capturedPhotos)
                 );
             } catch (error) {
@@ -398,6 +438,8 @@
             }
 
             capturedPhotos = [null, null, null];
+            sessionStorage.removeItem('capturedPhotos');
+            sessionStorage.removeItem('postalClubPhotos');
 
             photoSlots.forEach((slot, index) => {
                 renderPhotoSlot(index);
@@ -426,4 +468,5 @@
     </script>
 
 </body>
+
 </html>

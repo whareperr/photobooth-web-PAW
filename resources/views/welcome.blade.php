@@ -92,11 +92,20 @@
             <p class="lp-fine">Sign in to step inside the booth. It’s free.</p>
 
             <div class="lp-hero-strip lp-hero-strip--left" aria-hidden="true">
-                <x-landing.strip :frame="$frames[0]" />
+                <img
+                    class="lp-hero-photostrip"
+                    src="{{ asset('images/landing/photostrip-blue.png') }}"
+                    alt=""
+                >
                 <p class="lp-script">No postage needed.</p>
             </div>
+
             <div class="lp-hero-strip lp-hero-strip--right" aria-hidden="true">
-                <x-landing.strip :frame="$frames[2]" />
+                <img
+                    class="lp-hero-photostrip"
+                    src="{{ asset('images/landing/photostrip-brown.png') }}"
+                    alt=""
+                >
                 <img class="lp-postmark" src="{{ asset('images/landing/postmark.png') }}" alt="">
                 <p class="lp-script">Just bring yourself.</p>
             </div>
