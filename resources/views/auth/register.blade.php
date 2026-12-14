@@ -7,8 +7,8 @@
         <div class="pc-postcard">
             <img
                 class="pc-postcard-image"
-                src="{{ asset('images/postal/paper.jpg') }}"
-                alt="Postcard background"
+                src="{{ asset('images/postal/postcard-preview-chocolate.png') }}"
+                alt="Postcard preview"
             >
         </div>
 
